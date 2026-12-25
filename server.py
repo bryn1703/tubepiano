@@ -41,6 +41,7 @@ HAS_YT_DLP = _has_module("yt_dlp")
 HAS_NUMPY = _has_module("numpy")
 HAS_SCIPY = _has_module("scipy")
 HAS_LIBROSA = _has_module("librosa")
+HAS_PIANO_AI = _has_module("piano_transcription_inference") and _has_module("torch")
 HAS_BASIC_PITCH = _has_module("basic_pitch")
 HAS_AV = _has_module("av")
 HAS_FFMPEG = shutil.which("ffmpeg") is not None
@@ -103,6 +104,8 @@ def extract_youtube_id(url: str) -> Optional[str]:
 
 
 def get_active_engine_name() -> str:
+    if HAS_PIANO_AI:
+        return "ByteDance Piano AI (F1 96.8%)"
     if HAS_BASIC_PITCH:
         return "basic-pitch (Spotify AI)"
     if HAS_LIBROSA and HAS_NUMPY:
@@ -235,8 +238,65 @@ def download_youtube_audio(url: str, tmp_dir: str) -> Tuple[str, Dict[str, Any]]
 
 
 # ---------------------------------------------------------------------------
-# 실제 피아노 다성음 채보 엔진 (1순위: Basic Pitch AI, 2순위: Librosa CQT)
+# 실제 피아노 다성음 채보 엔진 (1순위: ByteDance Piano AI, 2순위: Basic Pitch, 3순위: Librosa CQT)
 # ---------------------------------------------------------------------------
+_PIANO_AI_TRANSCRIPTOR = None
+
+
+def transcribe_with_bytedance_ai(audio_path: str, max_duration: int = 360) -> List[Dict[str, Any]]:
+    """ByteDance High-Resolution Piano Transcription (Kong et al.) 딥러닝 피아노 전용 모델."""
+    global _PIANO_AI_TRANSCRIPTOR
+    import urllib.request
+    import torch
+    from piano_transcription_inference import PianoTranscription, sample_rate as PIANO_AI_SR
+
+    ckpt_dir = Path.home() / "piano_transcription_inference_data"
+    ckpt_dir.mkdir(parents=True, exist_ok=True)
+    ckpt_path = ckpt_dir / "note_F1=0.9677_pedal_F1=0.9186.pth"
+    if not ckpt_path.exists() or ckpt_path.stat().st_size < 160_000_000:
+        zenodo_url = "https://zenodo.org/record/4034264/files/CRNN_note_F1%3D0.9677_pedal_F1%3D0.9186.pth?download=1"
+        urllib.request.urlretrieve(zenodo_url, str(ckpt_path))
+
+    if _PIANO_AI_TRANSCRIPTOR is None:
+        device = "cuda" if torch.cuda.is_available() else "cpu"
+        orig_torch_load = torch.load
+
+        def _compat_torch_load(*args, **kwargs):
+            kwargs.setdefault("weights_only", False)
+            return orig_torch_load(*args, **kwargs)
+
+        torch.load = _compat_torch_load
+        try:
+            _PIANO_AI_TRANSCRIPTOR = PianoTranscription(
+                device=device, checkpoint_path=str(ckpt_path)
+            )
+        finally:
+            torch.load = orig_torch_load
+
+    # 16kHz 모노 오디오 디코딩 (PyAV/librosa 활용)
+    y, _ = decode_audio_to_mono_pcm(audio_path, target_sr=PIANO_AI_SR, max_sec=max_duration)
+    result = _PIANO_AI_TRANSCRIPTOR.transcribe(y, midi_path=None)
+    note_events = result.get("est_note_events", [])
+
+    raw_notes: List[Dict[str, Any]] = []
+    for ev in note_events:
+        onset = float(ev["onset_time"])
+        offset = float(ev["offset_time"])
+        dur = offset - onset
+        if dur < 0.035:
+            continue
+        vel = float(ev.get("velocity", 80)) / 127.0
+        raw_notes.append(
+            {
+                "midi": int(round(ev["midi_note"])),
+                "start": onset,
+                "duration": dur,
+                "velocity": max(0.05, min(1.0, vel)),
+            }
+        )
+    return raw_notes
+
+
 def transcribe_with_basic_pitch(audio_path: str) -> List[Dict[str, Any]]:
     """Spotify Basic Pitch 신경망 모델로 고정밀 다성음 피아노 음표 추출."""
     from basic_pitch.inference import predict
@@ -445,12 +505,12 @@ def build_tubepiano_song_from_raw_notes(
     if first_note_time > 2.5 and not youtube_id:
         lead_in_shift = first_note_time - 1.2
 
-    # 2) 동시 발음 그룹화(45ms 윈도우) -> 난이도별 정제 + 지능형 왼손/오른손 분리
+    # 2) 동시 발음 그룹화(35ms 윈도우) -> 난이도별 정제 + 지능형 왼손/오른손 분리
     diff_cfg = {
-        "쉬움": {"min_dur": 0.14, "min_vel": 0.34, "max_rh": 1, "max_lh": 1},
-        "보통": {"min_dur": 0.10, "min_vel": 0.26, "max_rh": 2, "max_lh": 1},
-        "어려움": {"min_dur": 0.07, "min_vel": 0.20, "max_rh": 3, "max_lh": 2},
-    }.get(difficulty, {"min_dur": 0.10, "min_vel": 0.26, "max_rh": 2, "max_lh": 1})
+        "쉬움": {"min_dur": 0.10, "min_vel": 0.22, "max_rh": 2, "max_lh": 1},
+        "보통": {"min_dur": 0.055, "min_vel": 0.14, "max_rh": 3, "max_lh": 2},
+        "어려움": {"min_dur": 0.04, "min_vel": 0.08, "max_rh": 4, "max_lh": 3},
+    }.get(difficulty, {"min_dur": 0.055, "min_vel": 0.14, "max_rh": 3, "max_lh": 2})
 
     # 에너지 기준 필터링
     filtered = [
@@ -460,12 +520,12 @@ def build_tubepiano_song_from_raw_notes(
     ]
     if len(filtered) < 8:
         # 음량이 작은 영상일 경우 임계값 완화
-        filtered = [n for n in notes_sorted if n["duration"] >= 0.07]
+        filtered = [n for n in notes_sorted if n["duration"] >= 0.045]
 
-    # 45ms 단위로 화음 클러스터 생성
+    # 35ms 단위로 화음 클러스터 생성 (빠른 16분음표 아르페지오 보존)
     clusters: List[List[Dict[str, Any]]] = []
     for n in filtered:
-        if not clusters or (n["start"] - clusters[-1][0]["start"]) > 0.055:
+        if not clusters or (n["start"] - clusters[-1][0]["start"]) > 0.035:
             clusters.append([n])
         else:
             clusters[-1].append(n)
@@ -473,7 +533,7 @@ def build_tubepiano_song_from_raw_notes(
     # 중간 도(C4 = MIDI 60) 기준 적응형 왼손/오른손 분리 (C4는 오른손 기본)
     all_midis = sorted(n["midi"] for n in filtered)
     median_midi = all_midis[len(all_midis) // 2]
-    split_point = max(54, min(60, int(round(median_midi - 1))))
+    split_point = max(57, min(61, int(round(median_midi - 1))))
 
     final_notes: List[Dict[str, Any]] = []
     note_id = 1
@@ -510,13 +570,13 @@ def build_tubepiano_song_from_raw_notes(
             for n in group:
                 playable_midi = fold_midi_to_playable(n["midi"], prefer_hand=hand)
                 start_t = max(0.2, n["start"] - lead_in_shift)
-                # 동일 건반 90ms 이내 재트리거 잡음 방지
+                # 동일 건반 55ms 이내 중복 잡음만 방지 (빠른 연타 보존)
                 prev_t = last_time_by_pitch.get(playable_midi, -1.0)
-                if start_t - prev_t < 0.09:
+                if start_t - prev_t < 0.055:
                     continue
                 last_time_by_pitch[playable_midi] = start_t
 
-                dur_t = max(0.14, min(2.8, n["duration"]))
+                dur_t = max(0.08, min(3.2, n["duration"]))
                 final_notes.append(
                     {
                         "id": note_id,
@@ -580,6 +640,25 @@ def build_tubepiano_song_from_raw_notes(
 
 def run_transcription_pipeline(audio_path: str, max_duration: int = 240) -> Tuple[List[Dict[str, Any]], float, str]:
     """가용한 최상위 엔진으로 오디오 파일에서 실제 음표와 BPM을 추출."""
+    if HAS_PIANO_AI:
+        try:
+            raw_notes = transcribe_with_bytedance_ai(audio_path, max_duration=max_duration)
+            bpm = 100.0
+            if HAS_LIBROSA:
+                try:
+                    import librosa
+
+                    y, sr = decode_audio_to_mono_pcm(audio_path, target_sr=22050, max_sec=min(max_duration, 90))
+                    onset_env = librosa.onset.onset_strength(y=y, sr=sr)
+                    t_arr = librosa.feature.tempo(onset_envelope=onset_env, sr=sr)
+                    if len(t_arr):
+                        bpm = float(t_arr[0])
+                except Exception:
+                    pass
+            return raw_notes, bpm, "ByteDance Piano AI (F1 96.8%)"
+        except Exception as exc:
+            print(f"[경고] ByteDance Piano AI 실패, 다음 엔진으로 폴백: {exc}")
+
     if HAS_BASIC_PITCH:
         try:
             raw_notes = transcribe_with_basic_pitch(audio_path)
