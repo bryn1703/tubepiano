@@ -51,9 +51,9 @@ HTML_FILE = BASE_DIR / "index.html"
 LEGACY_HTML_FILE = BASE_DIR / "tubepiano.html"
 CATALOG_FILE = BASE_DIR / "songs.json"
 
-# TubePiano 건반 범위: C3 (MIDI 48) ~ G5 (MIDI 79)
-MIN_PLAYABLE_MIDI = 48
-MAX_PLAYABLE_MIDI = 79
+# 풀 88건반 피아노 범위: A0 (MIDI 21) ~ C8 (MIDI 108)
+MIN_PLAYABLE_MIDI = 21
+MAX_PLAYABLE_MIDI = 108
 NOTE_NAMES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"]
 
 app = FastAPI(title="TubePiano AI Transcription Server", version="2.0.0")
@@ -84,16 +84,8 @@ def midi_to_note_name(midi: int) -> str:
 
 
 def fold_midi_to_playable(midi: int, prefer_hand: Optional[str] = None) -> int:
-    """극저음/극고음을 TubePiano 3옥타브 건반(C3~G5) 범위로 자연스럽게 옥타브 보정."""
+    """풀 88건반(A0~C8, MIDI 21~108) 범위로 원음 그대로 유지 (옥타브 접기 없음)."""
     m = int(round(midi))
-    while m < MIN_PLAYABLE_MIDI:
-        m += 12
-    while m > MAX_PLAYABLE_MIDI:
-        m -= 12
-    if prefer_hand == "LH" and m >= 64 and m - 12 >= MIN_PLAYABLE_MIDI:
-        m -= 12
-    elif prefer_hand == "RH" and m < 57 and m + 12 <= MAX_PLAYABLE_MIDI:
-        m += 12
     return max(MIN_PLAYABLE_MIDI, min(MAX_PLAYABLE_MIDI, m))
 
 
@@ -212,14 +204,30 @@ def download_youtube_audio(url: str, tmp_dir: str) -> Tuple[str, Dict[str, Any]]
             }
         ]
 
-    try:
-        with yt_dlp.YoutubeDL(ydl_opts) as ydl:
-            info = ydl.extract_info(url, download=True)
-    except Exception as exc:
+    client_attempts = [None, ["android"], ["ios"], ["tv_embedded"]]
+    last_exc = None
+    info = None
+    for clients in client_attempts:
+        opts = dict(ydl_opts)
+        if clients is not None:
+            opts["extractor_args"] = {"youtube": {"player_client": clients}}
+        try:
+            with yt_dlp.YoutubeDL(opts) as ydl:
+                info = ydl.extract_info(url, download=True)
+            break
+        except Exception as exc:
+            last_exc = exc
+            # 부분 다운로드 파일 정리 후 다음 클라이언트 재시도
+            for leftover in Path(tmp_dir).glob("audio.*"):
+                try:
+                    leftover.unlink()
+                except Exception:
+                    pass
+    if info is None:
         raise HTTPException(
             status_code=400,
-            detail=f"유튜브 오디오 추출에 실패했습니다: {exc}",
-        ) from exc
+            detail=f"유튜브 오디오 추출에 실패했습니다: {last_exc}",
+        ) from last_exc
 
     # 다운로드된 실제 파일 찾기
     candidates = sorted(Path(tmp_dir).glob("audio.*"))
@@ -505,12 +513,12 @@ def build_tubepiano_song_from_raw_notes(
     if first_note_time > 2.5 and not youtube_id:
         lead_in_shift = first_note_time - 1.2
 
-    # 2) 동시 발음 그룹화(35ms 윈도우) -> 난이도별 정제 + 지능형 왼손/오른손 분리
+    # 2) 동시 발음 그룹화(35ms 윈도우) -> 난이도별 정제 + 지능형 왼손/오른손 분리 (풀 88건반)
     diff_cfg = {
-        "쉬움": {"min_dur": 0.10, "min_vel": 0.22, "max_rh": 2, "max_lh": 1},
-        "보통": {"min_dur": 0.055, "min_vel": 0.14, "max_rh": 3, "max_lh": 2},
-        "어려움": {"min_dur": 0.04, "min_vel": 0.08, "max_rh": 4, "max_lh": 3},
-    }.get(difficulty, {"min_dur": 0.055, "min_vel": 0.14, "max_rh": 3, "max_lh": 2})
+        "쉬움": {"min_dur": 0.09, "min_vel": 0.20, "max_rh": 2, "max_lh": 2},
+        "보통": {"min_dur": 0.045, "min_vel": 0.12, "max_rh": 4, "max_lh": 3},
+        "어려움": {"min_dur": 0.035, "min_vel": 0.07, "max_rh": 5, "max_lh": 4},
+    }.get(difficulty, {"min_dur": 0.045, "min_vel": 0.12, "max_rh": 4, "max_lh": 3})
 
     # 에너지 기준 필터링
     filtered = [

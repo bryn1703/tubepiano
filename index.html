@@ -83,20 +83,23 @@
 
         .white-key {
             flex: 1;
+            min-width: 0;
+            overflow: hidden;
             height: 100%;
             background: linear-gradient(180deg, #FFFFFF 0%, #FFFDF9 82%, #F1F5F9 100%);
-            border: 1.5px solid #CBD5E1;
+            border: 1px solid #CBD5E1;
             border-top: none;
-            border-radius: 0 0 16px 16px;
+            border-radius: 0 0 10px 10px;
             position: relative;
             z-index: 1;
             display: flex;
             flex-direction: column;
             justify-content: flex-end;
             align-items: center;
-            padding-bottom: 14px;
-            cursor: pointer;
-            box-shadow: inset 0 -8px 0 #E2E8F0, 0 4px 8px rgba(15, 23, 42, 0.1);
+            padding-bottom: 10px;
+            cursor: default;
+            user-select: none;
+            box-shadow: inset 0 -6px 0 #E2E8F0, 0 3px 6px rgba(15, 23, 42, 0.08);
             transition: transform 0.05s ease, background 0.08s ease, box-shadow 0.08s ease;
         }
 
@@ -132,17 +135,18 @@
             top: 0;
             height: 58%;
             background: linear-gradient(180deg, #475569 0%, #334155 75%, #1E293B 100%);
-            border: 1.5px solid #0F172A;
+            border: 1px solid #0F172A;
             border-top: none;
-            border-radius: 0 0 12px 12px;
+            border-radius: 0 0 8px 8px;
             z-index: 10;
             display: flex;
             flex-direction: column;
             justify-content: flex-end;
             align-items: center;
-            padding-bottom: 10px;
-            cursor: pointer;
-            box-shadow: inset 0 -7px 0 #0F172A, 0 5px 10px rgba(15, 23, 42, 0.35);
+            padding-bottom: 8px;
+            cursor: default;
+            user-select: none;
+            box-shadow: inset 0 -5px 0 #0F172A, 0 4px 8px rgba(15, 23, 42, 0.35);
             transition: transform 0.05s ease, background 0.08s ease, box-shadow 0.08s ease;
         }
 
@@ -596,10 +600,10 @@
                     <button data-speed="2" class="speed-btn px-2 py-1 rounded-lg text-xs font-bold text-slate-600 hover:bg-white transition">2.0x</button>
                 </div>
 
-                <!-- 따라치기 대기 모드 토글 -->
-                <button id="btn-wait-mode" class="tactile-btn px-3 h-9 rounded-xl border-2 border-slate-200 bg-white hover:bg-amber-50 text-slate-700 font-bold text-xs flex items-center gap-1.5 transition" title="노트가 건반에 닿으면 내가 누를 때까지 기다려줘요">
-                    <span>👆</span>
-                    <span>따라치기: <strong id="wait-mode-label" class="text-slate-400">OFF</strong></span>
+                <!-- 실시간 마이크 전자피아노 따라치기 대기 모드 토글 -->
+                <button id="btn-wait-mode" class="tactile-btn px-3 h-9 rounded-xl border-2 border-slate-200 bg-white hover:bg-amber-50 text-slate-700 font-bold text-xs flex items-center gap-1.5 transition" title="마이크로 실제 전자피아노 소리를 실시간 인식해 따라치기를 판정합니다">
+                    <span>🎤</span>
+                    <span>마이크 따라치기: <strong id="wait-mode-label" class="text-slate-400">OFF</strong></span>
                 </button>
             </div>
 
@@ -673,10 +677,10 @@
 
                 <div class="w-[1px] h-5 bg-slate-300 mx-0.5"></div>
 
-                <!-- 건반 범위 전환 (크게 보기 2옥타브 vs 넓게 보기 3옥타브) -->
-                <button id="btn-toggle-keyrange" class="tactile-btn px-3 py-1 rounded-lg bg-sky-100 hover:bg-sky-200 text-sky-800 font-extrabold text-xs flex items-center gap-1.5" title="건반 크기를 전환합니다">
-                    <span>🔍</span>
-                    <span id="keyrange-label">넓게 보기 (전체 3옥타브)</span>
+                <!-- 건반 범위 전환 (풀 88건반 vs 곡 음역 맞춤) -->
+                <button id="btn-toggle-keyrange" class="tactile-btn px-3 py-1 rounded-lg bg-sky-100 hover:bg-sky-200 text-sky-800 font-extrabold text-xs flex items-center gap-1.5" title="풀 88건반(A0~C8)과 곡 음역 자동 맞춤을 전환합니다">
+                    <span>🎹</span>
+                    <span id="keyrange-label">풀 88건반 (A0~C8)</span>
                 </button>
 
                 <!-- 유튜브 영상 미니창 토글 (유튜브 곡일 때 표시) -->
@@ -701,10 +705,29 @@
                     <span id="reverse-badge" class="hidden text-rose-500 animate-pulse"><span class="mr-1">⏪</span>역재생 중</span>
                 </div>
 
+                <!-- 실시간 마이크 인식 HUD (마이크 따라치기 ON 시 표시) -->
+                <div id="mic-status-hud" class="hidden pointer-events-auto bg-slate-900/85 backdrop-blur-md text-white border border-amber-400/60 shadow-lg rounded-2xl px-3.5 py-2 flex-wrap items-center gap-3 text-xs">
+                    <div class="flex items-center gap-1.5 font-extrabold text-amber-300">
+                        <span class="w-2.5 h-2.5 rounded-full bg-rose-500 animate-pulse inline-block"></span>
+                        <span>전자피아노 듣는 중</span>
+                    </div>
+                    <div class="w-20 h-2 bg-slate-700 rounded-full overflow-hidden" title="실시간 마이크 입력 음량">
+                        <div id="mic-level-bar" class="h-full bg-gradient-to-r from-emerald-400 via-amber-400 to-rose-400 transition-all duration-75" style="width: 0%;"></div>
+                    </div>
+                    <div id="mic-detected-notes" class="font-mono font-bold text-emerald-300 min-w-[84px]">음정 대기 중...</div>
+                    <label class="flex items-center gap-1.5 text-[11px] text-slate-300 font-bold">
+                        <span>감도</span>
+                        <input id="mic-sensitivity" type="range" min="1" max="10" value="6" class="w-16 accent-amber-400 cursor-pointer">
+                    </label>
+                    <button id="btn-mic-octave-tol" type="button" class="px-2 py-0.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-[11px] font-bold text-slate-200 border border-slate-500 transition" title="같은 계이름이면 다른 옥타브로 쳐도 인정합니다">
+                        옥타브 허용: <strong id="mic-octave-tol-label" class="text-slate-400">OFF</strong>
+                    </button>
+                </div>
+
                 <!-- 따라치기 대기 안내 배너 -->
                 <div id="wait-banner" class="hidden bg-amber-400 text-amber-950 font-extrabold text-xs sm:text-sm px-4 py-2 rounded-2xl shadow-lg items-center gap-2 animate-bounce">
-                    <span>👇</span>
-                    <span id="wait-banner-text">노란색으로 빛나는 건반을 눌러보세요!</span>
+                    <span>🎹</span>
+                    <span id="wait-banner-text">전자피아노로 빛나는 건반을 연주해보세요!</span>
                 </div>
             </div>
 
@@ -958,43 +981,25 @@
             }
         ];
 
-        // 전체 피아노 음계 (C3 ~ G5: 총 32건반 / 19개 흰건반 + 13개 검은건반)
-        const ALL_PIANO_KEYS = [
-            { note: 'C3',  ko: '도', octave: 3, isBlack: false, freq: 130.81, keybind: 'z' },
-            { note: 'C#3', ko: '도#', octave: 3, isBlack: true,  freq: 138.59, keybind: 's' },
-            { note: 'D3',  ko: '레', octave: 3, isBlack: false, freq: 146.83, keybind: 'x' },
-            { note: 'D#3', ko: '레#', octave: 3, isBlack: true,  freq: 155.56, keybind: 'd' },
-            { note: 'E3',  ko: '미', octave: 3, isBlack: false, freq: 164.81, keybind: 'c' },
-            { note: 'F3',  ko: '파', octave: 3, isBlack: false, freq: 174.61, keybind: 'v' },
-            { note: 'F#3', ko: '파#', octave: 3, isBlack: true,  freq: 185.00, keybind: 'g' },
-            { note: 'G3',  ko: '솔', octave: 3, isBlack: false, freq: 196.00, keybind: 'b' },
-            { note: 'G#3', ko: '솔#', octave: 3, isBlack: true,  freq: 207.65, keybind: 'h' },
-            { note: 'A3',  ko: '라', octave: 3, isBlack: false, freq: 220.00, keybind: 'n' },
-            { note: 'A#3', ko: '라#', octave: 3, isBlack: true,  freq: 233.08, keybind: 'j' },
-            { note: 'B3',  ko: '시', octave: 3, isBlack: false, freq: 246.94, keybind: 'm' },
-
-            { note: 'C4',  ko: '도', octave: 4, isBlack: false, freq: 261.63, keybind: 'q', isMiddleC: true },
-            { note: 'C#4', ko: '도#', octave: 4, isBlack: true,  freq: 277.18, keybind: '2' },
-            { note: 'D4',  ko: '레', octave: 4, isBlack: false, freq: 293.66, keybind: 'w' },
-            { note: 'D#4', ko: '레#', octave: 4, isBlack: true,  freq: 311.13, keybind: '3' },
-            { note: 'E4',  ko: '미', octave: 4, isBlack: false, freq: 329.63, keybind: 'e' },
-            { note: 'F4',  ko: '파', octave: 4, isBlack: false, freq: 349.23, keybind: 'r' },
-            { note: 'F#4', ko: '파#', octave: 4, isBlack: true,  freq: 369.99, keybind: '5' },
-            { note: 'G4',  ko: '솔', octave: 4, isBlack: false, freq: 392.00, keybind: 't' },
-            { note: 'G#4', ko: '솔#', octave: 4, isBlack: true,  freq: 415.30, keybind: '6' },
-            { note: 'A4',  ko: '라', octave: 4, isBlack: false, freq: 440.00, keybind: 'y' },
-            { note: 'A#4', ko: '라#', octave: 4, isBlack: true,  freq: 466.16, keybind: '7' },
-            { note: 'B4',  ko: '시', octave: 4, isBlack: false, freq: 493.88, keybind: 'u' },
-
-            { note: 'C5',  ko: '도', octave: 5, isBlack: false, freq: 523.25, keybind: 'i' },
-            { note: 'C#5', ko: '도#', octave: 5, isBlack: true,  freq: 554.37, keybind: '9' },
-            { note: 'D5',  ko: '레', octave: 5, isBlack: false, freq: 587.33, keybind: 'o' },
-            { note: 'D#5', ko: '레#', octave: 5, isBlack: true,  freq: 622.25, keybind: '0' },
-            { note: 'E5',  ko: '미', octave: 5, isBlack: false, freq: 659.25, keybind: 'p' },
-            { note: 'F5',  ko: '파', octave: 5, isBlack: false, freq: 698.46, keybind: '[' },
-            { note: 'F#5', ko: '파#', octave: 5, isBlack: true,  freq: 739.99, keybind: '=' },
-            { note: 'G5',  ko: '솔', octave: 5, isBlack: false, freq: 783.99, keybind: ']' }
-        ];
+        // 풀 88건반 피아노 음계 자동 생성 (A0 MIDI 21 ~ C8 MIDI 108: 52 흰건반 + 36 검은건반)
+        const _PITCH_NAMES_EN = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+        const _PITCH_NAMES_KO = ['도', '도#', '레', '레#', '미', '파', '파#', '솔', '솔#', '라', '라#', '시'];
+        const ALL_PIANO_KEYS = [];
+        for (let midi = 21; midi <= 108; midi++) {
+            const pc = midi % 12;
+            const octave = Math.floor(midi / 12) - 1;
+            const nameEn = _PITCH_NAMES_EN[pc];
+            ALL_PIANO_KEYS.push({
+                midi,
+                note: `${nameEn}${octave}`,
+                pitchClass: nameEn,
+                ko: _PITCH_NAMES_KO[pc],
+                octave,
+                isBlack: nameEn.includes('#'),
+                freq: Number((440 * Math.pow(2, (midi - 69) / 12)).toFixed(3)),
+                isMiddleC: midi === 60
+            });
+        }
 
         const KEY_MAP = {};
         ALL_PIANO_KEYS.forEach(k => { KEY_MAP[k.note] = k; });
@@ -1350,7 +1355,11 @@
             isDraggingTimeline: false,
             lastFrameTime: performance.now(),
             lastUserInteractionTime: 0,
-            keyRangeMode: '3oct', // '2oct-rh' (C4~G5) | '2oct-lh' (C3~G4) | '3oct' (C3~G5)
+            keyRangeMode: '88key', // '88key' (A0~C8 풀 88건반) | 'song-fit' (곡 음역 자동 맞춤)
+            micActive: false,
+            micSensitivity: 6,
+            micOctaveTolerant: false,
+            micDetectedNotes: new Set(),
 
             // 캔버스 파티클
             particles: []
@@ -1371,18 +1380,34 @@
         }
 
         function isLargeKeyMode() {
-            return state.keyRangeMode !== '3oct';
+            return getVisibleKeys().filter(k => !k.isBlack).length <= 24;
         }
 
         function getVisibleKeys() {
-            if (state.keyRangeMode === '2oct-rh') {
-                return ALL_PIANO_KEYS.filter(k => k.octave >= 4); // C4 ~ G5 (고음 2옥타브)
+            if (state.keyRangeMode === 'song-fit' && state.activeSong && state.activeSong.notes && state.activeSong.notes.length > 0) {
+                let minMidi = 108;
+                let maxMidi = 21;
+                state.activeSong.notes.forEach(n => {
+                    const k = KEY_MAP[n.note];
+                    if (k) {
+                        if (k.midi < minMidi) minMidi = k.midi;
+                        if (k.midi > maxMidi) maxMidi = k.midi;
+                    }
+                });
+                if (minMidi <= maxMidi) {
+                    // 양쪽 여유 2반음 + 양 끝이 흰건반으로 끝나도록 정렬 (최소 2옥타브 보장)
+                    let lo = Math.max(21, minMidi - 2);
+                    let hi = Math.min(108, maxMidi + 2);
+                    while (hi - lo < 24) {
+                        if (lo > 21) lo--;
+                        if (hi < 108) hi++;
+                    }
+                    while (lo > 21 && ALL_PIANO_KEYS[lo - 21].isBlack) lo--;
+                    while (hi < 108 && ALL_PIANO_KEYS[hi - 21].isBlack) hi++;
+                    return ALL_PIANO_KEYS.slice(lo - 21, hi - 21 + 1);
+                }
             }
-            if (state.keyRangeMode === '2oct-lh') {
-                const g4Index = ALL_PIANO_KEYS.findIndex(k => k.note === 'G4');
-                return ALL_PIANO_KEYS.slice(0, g4Index + 1); // C3 ~ G4 (저음 2옥타브)
-            }
-            return ALL_PIANO_KEYS; // C3 ~ G5 (전체 3옥타브)
+            return ALL_PIANO_KEYS; // A0 ~ C8 풀 88건반
         }
 
         /*************************************************************************
@@ -1401,6 +1426,7 @@
 
             if (stepNum !== 3) {
                 pausePlayback();
+                if (typeof stopMicWaitMode === 'function') stopMicWaitMode(true);
             }
 
             if (stepNum === 1) {
@@ -1731,8 +1757,8 @@
          *      3) MP3/WAV 오디오 Radix-2 FFT + 선형 배음 억제 다성음 분석기 (브라우저 내장)
          *************************************************************************/
         const MIDI_NOTE_NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
-        const MIN_PLAYABLE_MIDI = 48; // C3
-        const MAX_PLAYABLE_MIDI = 79; // G5
+        const MIN_PLAYABLE_MIDI = 21; // A0 (풀 88건반)
+        const MAX_PLAYABLE_MIDI = 108; // C8 (풀 88건반)
 
         function midiToNoteName(midi) {
             const m = Math.round(midi);
@@ -1744,11 +1770,7 @@
         }
 
         function foldMidiToPlayable(midi, preferHand) {
-            let m = Math.round(midi);
-            while (m < MIN_PLAYABLE_MIDI) m += 12;
-            while (m > MAX_PLAYABLE_MIDI) m -= 12;
-            if (preferHand === 'LH' && m >= 64 && m - 12 >= MIN_PLAYABLE_MIDI) m -= 12;
-            else if (preferHand === 'RH' && m < 57 && m + 12 <= MAX_PLAYABLE_MIDI) m += 12;
+            const m = Math.round(midi);
             return Math.max(MIN_PLAYABLE_MIDI, Math.min(MAX_PLAYABLE_MIDI, m));
         }
 
@@ -2882,23 +2904,21 @@
         }
 
         function applyHandDefaultKeyRange(hand) {
-            if (hand === 'LH') {
-                state.keyRangeMode = '2oct-lh';
-            } else if (hand === 'RH') {
-                state.keyRangeMode = '2oct-rh';
-            } else {
-                state.keyRangeMode = '3oct';
+            // 풀 88건반 / 곡 음역 맞춤 모드 유지 (건반 숨김 없이 원음 그대로 표시)
+            if (state.keyRangeMode !== '88key' && state.keyRangeMode !== 'song-fit') {
+                state.keyRangeMode = '88key';
             }
         }
 
         function updateKeyRangeButtonUI() {
             const label = document.getElementById('keyrange-label');
-            if (state.keyRangeMode === '2oct-lh') {
-                label.textContent = '크게 보기 (왼손 C3~G4)';
-            } else if (state.keyRangeMode === '2oct-rh') {
-                label.textContent = '크게 보기 (오른손 C4~G5)';
+            if (state.keyRangeMode === 'song-fit') {
+                const keys = getVisibleKeys();
+                const first = keys[0] ? keys[0].note : 'A0';
+                const last = keys[keys.length - 1] ? keys[keys.length - 1].note : 'C8';
+                label.textContent = `곡 음역 맞춤 (${first}~${last})`;
             } else {
-                label.textContent = '넓게 보기 (전체 3옥타브)';
+                label.textContent = '풀 88건반 (A0~C8)';
             }
         }
 
@@ -2985,11 +3005,11 @@
 
             if (!silent) {
                 if (hand === 'LH') {
-                    showToast('왼손 연습 모드! 저음 건반(C3~G4)을 크게 보여드려요.', '🎹');
+                    showToast('왼손 집중 연습 모드! 왼손 노트만 따라치기 판정합니다.', '🎹');
                 } else if (hand === 'RH') {
-                    showToast('오른손 연습 모드! 고음 건반(C4~G5)을 크게 보여드려요.', '🎹');
+                    showToast('오른손 집중 연습 모드! 오른손 노트만 따라치기 판정합니다.', '🎹');
                 } else {
-                    showToast('양손 연습 모드! 전체 3옥타브 건반(C3~G5)으로 전환했어요.', '🙌');
+                    showToast('양손 연습 모드! 양손 전체 노트를 표시합니다.', '🙌');
                 }
             }
         }
@@ -3027,42 +3047,21 @@
             document.getElementById('yt-mini-panel').classList.add('hidden');
         });
 
-        // 건반 범위 수동 전환 (2옥타브 초대형 vs 3옥타브 전체)
+        // 건반 범위 수동 전환 (풀 88건반 A0~C8 <-> 곡 음역 자동 맞춤)
         document.getElementById('btn-toggle-keyrange').addEventListener('click', () => {
-            if (state.keyRangeMode === '3oct') {
-                state.keyRangeMode = state.practiceHand === 'LH' ? '2oct-lh' : '2oct-rh';
-            } else {
-                state.keyRangeMode = '3oct';
-            }
+            state.keyRangeMode = state.keyRangeMode === '88key' ? 'song-fit' : '88key';
             updateKeyRangeButtonUI();
             renderPianoKeyboard();
 
-            // 화면에서 사라진 건반이 대기 목록에 남아있으면 자동 해제 (멈춤 방지)
-            let cleared = false;
-            for (const noteName of Array.from(state.waitingForNotes.keys())) {
-                if (!keyElements[noteName]) {
-                    state.waitingForNotes.delete(noteName);
-                    cleared = true;
-                }
-            }
-            if (cleared) {
-                updateWaitBanner();
-                if (state.waitingForNotes.size === 0) {
-                    flushPendingAccompaniment();
-                    state.lastFrameTime = performance.now();
-                }
-            }
-
-            if (state.keyRangeMode === '2oct-lh') {
-                showToast('왼손용 초대형 2옥타브 건반(C3~G4)으로 전환했어요!', '🎹');
-            } else if (state.keyRangeMode === '2oct-rh') {
-                showToast('오른손용 초대형 2옥타브 건반(C4~G5)으로 전환했어요!', '🎹');
+            if (state.keyRangeMode === 'song-fit') {
+                const keys = getVisibleKeys();
+                showToast(`곡 음역 자동 맞춤 (${keys[0].note}~${keys[keys.length - 1].note})으로 확대했어요!`, '🎹');
             } else {
-                showToast('양손 전체 3옥타브 건반(C3~G5)으로 전환했어요!', '🎹');
+                showToast('풀 88건반 (A0~C8) 전체 보기로 전환했어요!', '🎹');
             }
         });
 
-        // 피아노 건반 렌더링 (Pointer Events로 아이패드 멀티터치 완벽 지원)
+        // 피아노 건반 렌더링 (마우스 클릭 입력 제거 — 시각 가이드 & 실시간 마이크 인식 표시 전용)
         const keyElements = {};
         function renderPianoKeyboard() {
             const container = document.getElementById('piano-keyboard');
@@ -3073,7 +3072,8 @@
             const visibleKeys = getVisibleKeys();
             const whiteKeys = visibleKeys.filter(k => !k.isBlack);
             const totalWhite = whiteKeys.length;
-            const isLargeMode = isLargeKeyMode();
+            const isCompact88 = totalWhite > 26;
+            const isLargeMode = totalWhite <= 20;
 
             // 흰 건반
             whiteKeys.forEach((wk, idx) => {
@@ -3082,25 +3082,37 @@
                 el.className = 'white-key';
                 el.dataset.note = wk.note;
 
-                const fontSizeClass = isLargeMode ? 'text-2xl sm:text-3xl md:text-4xl' : 'text-base sm:text-xl';
-                const badge = wk.isMiddleC
-                    ? `<span class="text-[10px] sm:text-xs px-2 py-0.5 rounded-full bg-sky-100 text-sky-700 font-extrabold mb-1 border border-sky-200">기준 도</span>`
-                    : '';
+                if (isCompact88) {
+                    // 88건반/광역 모드: C(도) 건반에만 깔끔한 옥타브 표기 (기준 도 C4 강조)
+                    if (wk.isMiddleC) {
+                        el.innerHTML = `
+                            <span class="w-1.5 h-1.5 rounded-full bg-sky-500 mb-1"></span>
+                            <span class="text-[9px] sm:text-[10px] font-extrabold text-sky-700 leading-none">C4</span>
+                        `;
+                    } else if (wk.pitchClass === 'C') {
+                        el.innerHTML = `<span class="text-[8px] sm:text-[9px] font-bold text-slate-400 leading-none">C${wk.octave}</span>`;
+                    } else {
+                        el.innerHTML = '';
+                    }
+                } else {
+                    const fontSizeClass = isLargeMode ? 'text-xl sm:text-2xl' : 'text-xs sm:text-sm';
+                    const badge = wk.isMiddleC
+                        ? `<span class="text-[9px] px-1.5 py-0.5 rounded-full bg-sky-100 text-sky-700 font-extrabold mb-1 border border-sky-200">C4</span>`
+                        : '';
+                    el.innerHTML = `
+                        ${badge}
+                        <span class="font-display ${fontSizeClass} text-slate-800 leading-none">${wk.ko}</span>
+                        <span class="text-[9px] font-bold text-slate-400 mt-0.5">${wk.octave}</span>
+                    `;
+                }
 
-                el.innerHTML = `
-                    ${badge}
-                    <span class="font-display ${fontSizeClass} text-slate-800 leading-none">${wk.ko}</span>
-                    <span class="text-[10px] sm:text-xs font-bold text-slate-400 mt-1">${wk.octave}옥타브</span>
-                `;
-
-                bindPointerKey(el, wk.note);
                 container.appendChild(el);
                 keyElements[wk.note] = el;
             });
 
             // 검은 건반
             const whiteW = 100 / totalWhite;
-            const blackW = whiteW * 0.62;
+            const blackW = whiteW * (isCompact88 ? 0.64 : 0.60);
 
             visibleKeys.forEach((k, idx) => {
                 if (!k.isBlack) return;
@@ -3114,33 +3126,23 @@
                 el.style.width = `${blackW}%`;
                 el.style.left = `${leftPct}%`;
 
-                const blackFontClass = isLargeMode ? 'text-xs sm:text-sm' : 'text-[10px]';
-                el.innerHTML = `<span class="font-extrabold ${blackFontClass} text-white leading-none">${k.ko}</span>`;
+                if (!isCompact88 && totalWhite <= 22) {
+                    el.innerHTML = `<span class="font-extrabold text-[9px] text-white/90 leading-none">${k.ko}</span>`;
+                }
 
-                bindPointerKey(el, k.note);
                 container.appendChild(el);
                 keyElements[k.note] = el;
             });
 
-            // 대기 중인 노트가 있다면 새 건반 DOM에 하이라이트 복원
+            // 대기 중인 노트 및 현재 마이크 감지 노트 하이라이트 복원
             state.waitingForNotes.forEach((hand, noteName) => {
                 const el = keyElements[noteName];
                 if (el) el.classList.add('key-waiting');
             });
-        }
-
-        function bindPointerKey(el, noteName) {
-            el.addEventListener('pointerdown', (e) => {
-                e.preventDefault();
-                try { el.setPointerCapture && el.setPointerCapture(e.pointerId); } catch (_) {}
-                triggerUserKeyDown(noteName);
+            state.micDetectedNotes.forEach(noteName => {
+                const el = keyElements[noteName];
+                if (el) el.classList.add('key-pressed');
             });
-            const release = (e) => {
-                e.preventDefault();
-                triggerUserKeyUp(noteName);
-            };
-            el.addEventListener('pointerup', release);
-            el.addEventListener('pointercancel', release);
         }
 
         function flushPendingAccompaniment() {
@@ -3151,53 +3153,253 @@
             });
         }
 
-        function triggerUserKeyDown(noteName) {
-            if (!KEY_MAP[noteName]) return;
-            state.lastUserInteractionTime = performance.now();
-            state.pressedKeys.add(noteName);
-            const el = keyElements[noteName];
-            if (el) el.classList.add('key-pressed');
+        /*************************************************************************
+         * 9-B. 실시간 마이크 전자피아노 소리 인식 엔진 (Web Audio FFT + 배음 억제)
+         *************************************************************************/
+        class MicPitchListener {
+            constructor() {
+                this.ctx = null;
+                this.stream = null;
+                this.source = null;
+                this.analyser = null;
+                this.freqData = null;
+                this.timeData = null;
+                this.running = false;
+                this.confirmCounts = new Map(); // noteName -> 연속 감지 프레임 수
+                this.lastHeardAt = new Map();   // noteName -> 마지막 감지 timestamp(ms)
+                this.activeNotes = new Set();
+            }
 
-            audioEngine.play(noteName, 0.55, 0.42, false);
-
-            // 따라치기 대기 모드 해제 체크
-            if (state.waitingForNotes.has(noteName)) {
-                state.waitingForNotes.delete(noteName);
-                if (el) el.classList.remove('key-waiting', 'key-target-rh', 'key-target-lh');
-                updateWaitBanner();
-                if (state.waitingForNotes.size === 0) {
-                    // 같은 박자의 자동 반주 노트가 대기 중이었다면 화음으로 함께 재생
-                    flushPendingAccompaniment();
-                    state.lastFrameTime = performance.now();
+            async start() {
+                if (this.running) return true;
+                if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                    showToast('이 브라우저에서는 마이크 인식을 지원하지 않습니다. (HTTPS 또는 localhost 필요)', '⚠️');
+                    return false;
                 }
+                try {
+                    // 악기 음원 보호: 음성 통화용 노이즈/에코 제거 비활성화
+                    this.stream = await navigator.mediaDevices.getUserMedia({
+                        audio: {
+                            echoCancellation: false,
+                            noiseSuppression: false,
+                            autoGainControl: false
+                        }
+                    });
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    this.ctx = new AudioCtx();
+                    if (this.ctx.state === 'suspended') await this.ctx.resume();
+
+                    this.source = this.ctx.createMediaStreamSource(this.stream);
+                    this.analyser = this.ctx.createAnalyser();
+                    // 저음(A0~C3) 반음 분해능 확보를 위해 가능한 큰 FFT 크기 사용
+                    try {
+                        this.analyser.fftSize = 16384;
+                    } catch (_) {
+                        this.analyser.fftSize = 8192;
+                    }
+                    this.analyser.smoothingTimeConstant = 0.25;
+                    this.source.connect(this.analyser);
+
+                    this.freqData = new Float32Array(this.analyser.frequencyBinCount);
+                    this.timeData = new Float32Array(this.analyser.fftSize);
+                    this.confirmCounts.clear();
+                    this.lastHeardAt.clear();
+                    this.activeNotes.clear();
+                    this.running = true;
+                    return true;
+                } catch (err) {
+                    console.error('Mic start error:', err);
+                    showToast('마이크 권한이 거부되었거나 마이크를 찾을 수 없어요.', '🎤');
+                    this.stop();
+                    return false;
+                }
+            }
+
+            stop() {
+                this.running = false;
+                if (this.source) {
+                    try { this.source.disconnect(); } catch (_) {}
+                    this.source = null;
+                }
+                if (this.stream) {
+                    this.stream.getTracks().forEach(t => t.stop());
+                    this.stream = null;
+                }
+                if (this.ctx) {
+                    try { this.ctx.close(); } catch (_) {}
+                    this.ctx = null;
+                }
+                this.analyser = null;
+                this.confirmCounts.clear();
+                this.lastHeardAt.clear();
+                this.activeNotes.clear();
+                handleMicDetectedNotes(new Set(), 0);
+            }
+
+            analyzeFrame(nowMs) {
+                if (!this.running || !this.analyser || !this.ctx) return;
+
+                this.analyser.getFloatTimeDomainData(this.timeData);
+                let sumSq = 0;
+                for (let i = 0; i < this.timeData.length; i++) {
+                    sumSq += this.timeData[i] * this.timeData[i];
+                }
+                const rms = Math.sqrt(sumSq / this.timeData.length);
+
+                // 감도(1~10)에 따른 노이즈 게이트 및 스펙트럼 임계값 계산
+                const sens = state.micSensitivity || 6; // 1(둔감) ~ 10(민감)
+                const rmsGate = 0.002 + (10 - sens) * 0.0018;
+
+                const frameDetected = new Set();
+                if (rms >= rmsGate) {
+                    this.analyser.getFloatFrequencyData(this.freqData);
+                    const sr = this.ctx.sampleRate;
+                    const binHz = sr / this.analyser.fftSize;
+                    const maxBin = this.freqData.length - 1;
+
+                    // 88건반(MIDI 21..108) 각 기본 주파수 대역의 선형 에너지 수집
+                    const energies = new Float32Array(88);
+                    for (let idx = 0; idx < 88; idx++) {
+                        const f0 = ALL_PIANO_KEYS[idx].freq;
+                        const loHz = f0 * 0.978; // 약 -38 cents
+                        const hiHz = f0 * 1.022; // 약 +38 cents
+                        const loBin = Math.max(1, Math.floor(loHz / binHz));
+                        const hiBin = Math.min(maxBin, Math.ceil(hiHz / binHz));
+                        let peakDb = -160;
+                        for (let b = loBin; b <= hiBin; b++) {
+                            if (this.freqData[b] > peakDb) peakDb = this.freqData[b];
+                        }
+                        energies[idx] = peakDb > -110 ? Math.pow(10, peakDb / 20) : 0;
+                    }
+
+                    // 선형 배음 억제 (+12, +19, +24 반음의 저음 배음 제거)
+                    const clean = new Float32Array(88);
+                    let maxClean = 0;
+                    for (let i = 0; i < 88; i++) {
+                        let v = energies[i];
+                        if (i >= 12) v -= 0.48 * energies[i - 12];
+                        if (i >= 19) v -= 0.28 * energies[i - 19];
+                        if (i >= 24) v -= 0.18 * energies[i - 24];
+                        if (v < 0) v = 0;
+                        clean[i] = v;
+                        if (v > maxClean) maxClean = v;
+                    }
+
+                    const absFloor = 0.0005 + (10 - sens) * 0.00045;
+                    const dynThresh = Math.max(absFloor, maxClean * 0.34);
+
+                    if (maxClean >= absFloor) {
+                        const candidates = [];
+                        for (let i = 0; i < 88; i++) {
+                            const v = clean[i];
+                            if (v < dynThresh) continue;
+                            const left = i > 0 ? clean[i - 1] : 0;
+                            const right = i < 87 ? clean[i + 1] : 0;
+                            if (v >= left && v >= right) {
+                                candidates.push({ idx: i, val: v });
+                            }
+                        }
+                        candidates.sort((a, b) => b.val - a.val);
+                        candidates.slice(0, 6).forEach(c => {
+                            frameDetected.add(ALL_PIANO_KEYS[c.idx].note);
+                        });
+                    }
+                }
+
+                // 시간적 안정화: 2프레임 연속 감지 시 확정, 130ms 유지 후 해제
+                ALL_PIANO_KEYS.forEach(k => {
+                    const n = k.note;
+                    if (frameDetected.has(n)) {
+                        const cnt = (this.confirmCounts.get(n) || 0) + 1;
+                        this.confirmCounts.set(n, cnt);
+                        this.lastHeardAt.set(n, nowMs);
+                        if (cnt >= 2) this.activeNotes.add(n);
+                    } else {
+                        this.confirmCounts.set(n, 0);
+                        const last = this.lastHeardAt.get(n) || 0;
+                        if (nowMs - last > 130) {
+                            this.activeNotes.delete(n);
+                        }
+                    }
+                });
+
+                handleMicDetectedNotes(this.activeNotes, rms);
             }
         }
 
-        function triggerUserKeyUp(noteName) {
-            state.pressedKeys.delete(noteName);
-            const el = keyElements[noteName];
-            if (el) el.classList.remove('key-pressed');
+        const micListener = new MicPitchListener();
+
+        function handleMicDetectedNotes(detectedSet, rms) {
+            // 1) 마이크 입력 레벨 & 감지 음표 HUD 갱신
+            const levelBar = document.getElementById('mic-level-bar');
+            const detectedEl = document.getElementById('mic-detected-notes');
+            if (levelBar) {
+                const pct = Math.min(100, Math.round(rms * 900));
+                levelBar.style.width = `${pct}%`;
+            }
+
+            // 2) 이전 건반 하이라이트 갱신
+            state.micDetectedNotes.forEach(n => {
+                if (!detectedSet.has(n)) {
+                    const el = keyElements[n];
+                    if (el) el.classList.remove('key-pressed');
+                }
+            });
+            state.micDetectedNotes = new Set(detectedSet);
+            state.pressedKeys = new Set(detectedSet);
+
+            if (detectedSet.size > 0) {
+                state.lastUserInteractionTime = performance.now();
+                detectedSet.forEach(n => {
+                    const el = keyElements[n];
+                    if (el) el.classList.add('key-pressed');
+                });
+                if (detectedEl) {
+                    const labels = Array.from(detectedSet).slice(0, 4).map(n => {
+                        const k = KEY_MAP[n];
+                        return k ? `${n}(${k.ko})` : n;
+                    });
+                    detectedEl.textContent = `🎹 ${labels.join(', ')}`;
+                }
+
+                // 3) 따라치기 대기 모드 실시간 판정
+                if (state.waitMode && state.waitingForNotes.size > 0) {
+                    const detectedPitchClasses = new Set(
+                        Array.from(detectedSet).map(n => KEY_MAP[n] ? KEY_MAP[n].pitchClass : n.slice(0, -1))
+                    );
+                    let matchedAny = false;
+                    for (const [targetNote] of Array.from(state.waitingForNotes.entries())) {
+                        const targetInfo = KEY_MAP[targetNote];
+                        const exactHit = detectedSet.has(targetNote);
+                        const octaveHit = state.micOctaveTolerant && targetInfo && detectedPitchClasses.has(targetInfo.pitchClass);
+                        if (exactHit || octaveHit) {
+                            state.waitingForNotes.delete(targetNote);
+                            const el = keyElements[targetNote];
+                            if (el) el.classList.remove('key-waiting', 'key-target-rh', 'key-target-lh');
+                            matchedAny = true;
+                        }
+                    }
+                    if (matchedAny) {
+                        updateWaitBanner();
+                        if (state.waitingForNotes.size === 0) {
+                            flushPendingAccompaniment();
+                            state.lastFrameTime = performance.now();
+                        }
+                    }
+                }
+            } else if (detectedEl) {
+                detectedEl.textContent = state.micActive ? '음정 대기 중...' : '';
+            }
         }
 
-        // 키보드 단축키도 함께 지원
-        const keybindMap = {};
-        ALL_PIANO_KEYS.forEach(k => { if (k.keybind) keybindMap[k.keybind] = k.note; });
+        // 키보드 단축키: Space(재생/일시정지)만 유지 (컴퓨터 키보드 연주 입력 제거)
         window.addEventListener('keydown', (e) => {
             if (state.step !== 3) return;
             if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
             if (e.code === 'Space') {
                 e.preventDefault();
                 togglePlayPause();
-                return;
             }
-            const note = keybindMap[e.key.toLowerCase()];
-            if (note && !state.pressedKeys.has(note)) {
-                triggerUserKeyDown(note);
-            }
-        });
-        window.addEventListener('keyup', (e) => {
-            const note = keybindMap[e.key.toLowerCase()];
-            if (note) triggerUserKeyUp(note);
         });
 
         /*************************************************************************
@@ -3372,8 +3574,10 @@
             });
         });
 
-        document.getElementById('btn-wait-mode').addEventListener('click', () => {
-            state.waitMode = !state.waitMode;
+        function stopMicWaitMode(silent = false) {
+            state.waitMode = false;
+            state.micActive = false;
+            micListener.stop();
             state.waitingForNotes.clear();
             state.pendingAccompaniment = [];
             clearKeyHighlights();
@@ -3381,29 +3585,78 @@
 
             const btn = document.getElementById('btn-wait-mode');
             const lbl = document.getElementById('wait-mode-label');
-            if (state.waitMode) {
-                btn.classList.replace('border-slate-200', 'border-amber-400');
-                btn.classList.add('bg-amber-50');
-                lbl.textContent = 'ON';
-                lbl.className = 'text-amber-600 font-extrabold';
-                const handMsg = state.practiceHand === 'LH'
-                    ? '따라치기 ON! 왼손 건반을 누를 때까지 기다려드려요.'
-                    : state.practiceHand === 'RH'
-                        ? '따라치기 ON! 오른손 건반을 누를 때까지 기다려드려요.'
-                        : '따라치기 ON! 양손 건반을 모두 누르면 다음으로 넘어가요.';
-                showToast(handMsg, '👆');
-            } else {
+            const hud = document.getElementById('mic-status-hud');
+            if (btn) {
                 btn.classList.replace('border-amber-400', 'border-slate-200');
                 btn.classList.remove('bg-amber-50');
+            }
+            if (lbl) {
                 lbl.textContent = 'OFF';
                 lbl.className = 'text-slate-400';
-                showToast('따라치기 대기 모드가 꺼졌어요.', '✨');
             }
+            if (hud) {
+                hud.classList.add('hidden');
+                hud.classList.remove('flex');
+            }
+            if (!silent) showToast('마이크 따라치기 모드가 꺼졌어요.', '✨');
+        }
+
+        document.getElementById('btn-wait-mode').addEventListener('click', async () => {
+            if (state.waitMode) {
+                stopMicWaitMode(false);
+                return;
+            }
+
+            const ok = await micListener.start();
+            if (!ok) return;
+
+            state.waitMode = true;
+            state.micActive = true;
+            state.waitingForNotes.clear();
+            state.pendingAccompaniment = [];
+            clearKeyHighlights();
+            updateWaitBanner();
+
+            const btn = document.getElementById('btn-wait-mode');
+            const lbl = document.getElementById('wait-mode-label');
+            const hud = document.getElementById('mic-status-hud');
+            btn.classList.replace('border-slate-200', 'border-amber-400');
+            btn.classList.add('bg-amber-50');
+            lbl.textContent = 'ON';
+            lbl.className = 'text-amber-600 font-extrabold';
+            if (hud) {
+                hud.classList.remove('hidden');
+                hud.classList.add('flex');
+            }
+
+            const handMsg = state.practiceHand === 'LH'
+                ? '마이크 따라치기 ON! 전자피아노로 왼손 음을 치면 인식해 넘어가요.'
+                : state.practiceHand === 'RH'
+                    ? '마이크 따라치기 ON! 전자피아노로 오른손 음을 치면 인식해 넘어가요.'
+                    : '마이크 따라치기 ON! 전자피아노 소리를 실시간으로 듣고 판정합니다.';
+            showToast(handMsg, '🎤');
+        });
+
+        document.getElementById('mic-sensitivity').addEventListener('input', (e) => {
+            state.micSensitivity = Number(e.target.value) || 6;
+        });
+
+        document.getElementById('btn-mic-octave-tol').addEventListener('click', () => {
+            state.micOctaveTolerant = !state.micOctaveTolerant;
+            const lbl = document.getElementById('mic-octave-tol-label');
+            lbl.textContent = state.micOctaveTolerant ? 'ON' : 'OFF';
+            lbl.className = state.micOctaveTolerant ? 'text-emerald-300 font-extrabold' : 'text-slate-400';
+            showToast(
+                state.micOctaveTolerant
+                    ? '옥타브 허용 ON! 같은 계이름이면 옥타브가 달라도 인정해요.'
+                    : '옥타브 허용 OFF! 정확한 옥타브까지 일치해야 넘어가요.',
+                '🎹'
+            );
         });
 
         function clearKeyHighlights() {
             Object.values(keyElements).forEach(el => {
-                el.classList.remove('key-target-rh', 'key-target-lh', 'key-waiting', 'key-accompaniment');
+                el.classList.remove('key-target-rh', 'key-target-lh', 'key-waiting', 'key-accompaniment', 'key-pressed');
             });
         }
 
@@ -3413,13 +3666,13 @@
             if (state.waitingForNotes.size > 0) {
                 const names = Array.from(state.waitingForNotes.entries()).map(([noteName, hand]) => {
                     const k = KEY_MAP[noteName];
-                    const base = k ? `${k.ko}(${k.octave})` : noteName;
+                    const base = k ? `${noteName}(${k.ko})` : noteName;
                     if (state.practiceHand === 'BOTH') {
                         return `${hand === 'LH' ? '왼손' : '오른손'} ${base}`;
                     }
                     return base;
                 });
-                text.textContent = `빛나는 건반 [${names.join(', ')}] 를 눌러보세요!`;
+                text.textContent = `전자피아노로 [${names.join(', ')}] 연주해보세요!`;
                 banner.classList.remove('hidden');
                 banner.classList.add('flex');
             } else {
@@ -3595,14 +3848,15 @@
             ctx.stroke();
             ctx.setLineDash([]);
 
-            // 노트 안의 선명한 한글 계이름
+            // 노트 안의 선명한 한글 계이름 (좁은 88건반 타일에서는 자동 숨김/축소)
             const kInfo = KEY_MAP[n.note];
-            if (kInfo) {
+            if (kInfo && geom.width >= 13) {
+                const fontPx = Math.max(9, Math.min(15, Math.floor(geom.width * 0.56)));
                 ctx.fillStyle = '#FFFFFF';
-                ctx.font = `900 ${isLargeKeyMode() ? 16 : 12}px sans-serif`;
+                ctx.font = `900 ${fontPx}px sans-serif`;
                 ctx.textAlign = 'center';
-                const textY = Math.min(bottomY - 8, h - 8);
-                if (textY > topY + 13) {
+                const textY = Math.min(bottomY - 6, h - 6);
+                if (textY > topY + fontPx + 2) {
                     ctx.fillText(kInfo.ko, geom.x + geom.width / 2, textY);
                 }
             }
@@ -3698,6 +3952,11 @@
             state.lastFrameTime = now;
 
             if (state.step === 3 && state.activeSong) {
+                // 실시간 마이크 음정 분석 프레임 실행
+                if (state.micActive && micListener.running) {
+                    micListener.analyzeFrame(now);
+                }
+
                 if (state.isPlaying && !state.isDraggingTimeline) {
                     const waiting = state.waitMode && state.waitingForNotes.size > 0 && state.playbackSpeed > 0;
                     if (!waiting) {
