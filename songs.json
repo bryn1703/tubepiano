@@ -2,6 +2,3176 @@
   "version": 1,
   "songs": [
     {
+      "id": "catalog_merry_go_round_full",
+      "title": "인생의 회전목마 - 하울의 움직이는 성 (풀 왈츠 편곡)",
+      "difficulty": "보통",
+      "bpm": 138,
+      "color": "indigo",
+      "icon": "🎠",
+      "isCustom": true,
+      "source": "arranged",
+      "youtubeUrl": "",
+      "youtubeId": "",
+      "videoOffset": 0,
+      "totalDuration": 65.043,
+      "measures": [
+        {
+          "number": 1,
+          "label": "1마디: 왈츠 시작",
+          "start": 1.0,
+          "end": 2.304
+        },
+        {
+          "number": 2,
+          "label": "2마디: 오르골 도입",
+          "start": 2.304,
+          "end": 3.609
+        },
+        {
+          "number": 3,
+          "label": "3마디: 첫 선율",
+          "start": 3.609,
+          "end": 4.913
+        },
+        {
+          "number": 4,
+          "label": "4마디: 부드러운 하강",
+          "start": 4.913,
+          "end": 6.217
+        },
+        {
+          "number": 5,
+          "label": "5마디: 여운의 정지",
+          "start": 6.217,
+          "end": 7.522
+        },
+        {
+          "number": 6,
+          "label": "6마디: 두 번째 호흡",
+          "start": 7.522,
+          "end": 8.826
+        },
+        {
+          "number": 7,
+          "label": "7마디: 왈츠 응답",
+          "start": 8.826,
+          "end": 10.13
+        },
+        {
+          "number": 8,
+          "label": "8마디: 선율 이어가기",
+          "start": 10.13,
+          "end": 11.435
+        },
+        {
+          "number": 9,
+          "label": "9마디: 고요한 착지",
+          "start": 11.435,
+          "end": 12.739
+        },
+        {
+          "number": 10,
+          "label": "10마디: 다시 비상",
+          "start": 12.739,
+          "end": 14.043
+        },
+        {
+          "number": 11,
+          "label": "11마디: 그리운 테마",
+          "start": 14.043,
+          "end": 15.348
+        },
+        {
+          "number": 12,
+          "label": "12마디: 서정적 흐름",
+          "start": 15.348,
+          "end": 16.652
+        },
+        {
+          "number": 13,
+          "label": "13마디: 화음의 물결",
+          "start": 16.652,
+          "end": 17.957
+        },
+        {
+          "number": 14,
+          "label": "14마디: 감정의 고조",
+          "start": 17.957,
+          "end": 19.261
+        },
+        {
+          "number": 15,
+          "label": "15마디: 도미넌트 해결",
+          "start": 19.261,
+          "end": 20.565
+        },
+        {
+          "number": 16,
+          "label": "16마디: 테마 A 마무리",
+          "start": 20.565,
+          "end": 21.87
+        },
+        {
+          "number": 17,
+          "label": "17마디: 도약 준비",
+          "start": 21.87,
+          "end": 23.174
+        },
+        {
+          "number": 18,
+          "label": "18마디: 하늘로 비상",
+          "start": 23.174,
+          "end": 24.478
+        },
+        {
+          "number": 19,
+          "label": "19마디: 회전목마 선율",
+          "start": 24.478,
+          "end": 25.783
+        },
+        {
+          "number": 20,
+          "label": "20마디: 밝은 울림",
+          "start": 25.783,
+          "end": 27.087
+        },
+        {
+          "number": 21,
+          "label": "21마디: 두 번째 도약",
+          "start": 27.087,
+          "end": 28.391
+        },
+        {
+          "number": 22,
+          "label": "22마디: 경쾌한 상승",
+          "start": 28.391,
+          "end": 29.696
+        },
+        {
+          "number": 23,
+          "label": "23마디: 부드러운 회전",
+          "start": 29.696,
+          "end": 31.0
+        },
+        {
+          "number": 24,
+          "label": "24마디: 따뜻한 화성",
+          "start": 31.0,
+          "end": 32.304
+        },
+        {
+          "number": 25,
+          "label": "25마디: 세 번째 도약",
+          "start": 32.304,
+          "end": 33.609
+        },
+        {
+          "number": 26,
+          "label": "26마디: 감성 클라이맥스",
+          "start": 33.609,
+          "end": 34.913
+        },
+        {
+          "number": 27,
+          "label": "27마디: 애절한 하강",
+          "start": 34.913,
+          "end": 36.217
+        },
+        {
+          "number": 28,
+          "label": "28마디: 긴장의 절정",
+          "start": 36.217,
+          "end": 37.522
+        },
+        {
+          "number": 29,
+          "label": "29마디: 전환의 연결",
+          "start": 37.522,
+          "end": 38.826
+        },
+        {
+          "number": 30,
+          "label": "30마디: 우아한 회귀",
+          "start": 38.826,
+          "end": 40.13
+        },
+        {
+          "number": 31,
+          "label": "31마디: 마무리 선율",
+          "start": 40.13,
+          "end": 41.435
+        },
+        {
+          "number": 32,
+          "label": "32마디: G단조 귀환",
+          "start": 41.435,
+          "end": 42.739
+        },
+        {
+          "number": 33,
+          "label": "33마디: 회전 변주 1",
+          "start": 42.739,
+          "end": 44.043
+        },
+        {
+          "number": 34,
+          "label": "34마디: 회전 변주 2",
+          "start": 44.043,
+          "end": 45.348
+        },
+        {
+          "number": 35,
+          "label": "35마디: 회전 변주 3",
+          "start": 45.348,
+          "end": 46.652
+        },
+        {
+          "number": 36,
+          "label": "36마디: 회전 변주 4",
+          "start": 46.652,
+          "end": 47.957
+        },
+        {
+          "number": 37,
+          "label": "37마디: 회전 변주 5",
+          "start": 47.957,
+          "end": 49.261
+        },
+        {
+          "number": 38,
+          "label": "38마디: 극적인 도약",
+          "start": 49.261,
+          "end": 50.565
+        },
+        {
+          "number": 39,
+          "label": "39마디: 클라이맥스 예고",
+          "start": 50.565,
+          "end": 51.87
+        },
+        {
+          "number": 40,
+          "label": "40마디: 숨 고르기",
+          "start": 51.87,
+          "end": 53.174
+        },
+        {
+          "number": 41,
+          "label": "41마디: 피날레 도약",
+          "start": 53.174,
+          "end": 54.478
+        },
+        {
+          "number": 42,
+          "label": "42마디: 마지막 비상",
+          "start": 54.478,
+          "end": 55.783
+        },
+        {
+          "number": 43,
+          "label": "43마디: 반짝이는 선율",
+          "start": 55.783,
+          "end": 57.087
+        },
+        {
+          "number": 44,
+          "label": "44마디: 감동의 화음",
+          "start": 57.087,
+          "end": 58.391
+        },
+        {
+          "number": 45,
+          "label": "45마디: 아련한 마무리",
+          "start": 58.391,
+          "end": 59.696
+        },
+        {
+          "number": 46,
+          "label": "46마디: 종지 준비",
+          "start": 59.696,
+          "end": 61.0
+        },
+        {
+          "number": 47,
+          "label": "47마디: 왈츠의 여운",
+          "start": 61.0,
+          "end": 62.304
+        },
+        {
+          "number": 48,
+          "label": "48마디: 엔딩 피날레",
+          "start": 62.304,
+          "end": 63.609
+        }
+      ],
+      "notes": [
+        {
+          "id": 1,
+          "note": "G3",
+          "start": 1.0,
+          "duration": 0.413,
+          "hand": "LH",
+          "measure": 1
+        },
+        {
+          "id": 2,
+          "note": "A#3",
+          "start": 1.435,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 1
+        },
+        {
+          "id": 3,
+          "note": "D4",
+          "start": 1.435,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 1
+        },
+        {
+          "id": 4,
+          "note": "A#3",
+          "start": 1.87,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 1
+        },
+        {
+          "id": 5,
+          "note": "D4",
+          "start": 1.87,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 1
+        },
+        {
+          "id": 6,
+          "note": "G3",
+          "start": 2.304,
+          "duration": 0.413,
+          "hand": "LH",
+          "measure": 2
+        },
+        {
+          "id": 7,
+          "note": "D4",
+          "start": 2.304,
+          "duration": 0.4,
+          "hand": "RH",
+          "measure": 2
+        },
+        {
+          "id": 8,
+          "note": "A#3",
+          "start": 2.739,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 2
+        },
+        {
+          "id": 9,
+          "note": "D4",
+          "start": 2.739,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 2
+        },
+        {
+          "id": 10,
+          "note": "G4",
+          "start": 2.739,
+          "duration": 0.4,
+          "hand": "RH",
+          "measure": 2
+        },
+        {
+          "id": 11,
+          "note": "A#3",
+          "start": 3.174,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 2
+        },
+        {
+          "id": 12,
+          "note": "D4",
+          "start": 3.174,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 2
+        },
+        {
+          "id": 13,
+          "note": "A#4",
+          "start": 3.174,
+          "duration": 0.4,
+          "hand": "RH",
+          "measure": 2
+        },
+        {
+          "id": 14,
+          "note": "G3",
+          "start": 3.609,
+          "duration": 0.413,
+          "hand": "LH",
+          "measure": 3
+        },
+        {
+          "id": 15,
+          "note": "D5",
+          "start": 3.609,
+          "duration": 0.826,
+          "hand": "RH",
+          "measure": 3
+        },
+        {
+          "id": 16,
+          "note": "A#3",
+          "start": 4.043,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 3
+        },
+        {
+          "id": 17,
+          "note": "D4",
+          "start": 4.043,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 3
+        },
+        {
+          "id": 18,
+          "note": "A#3",
+          "start": 4.478,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 3
+        },
+        {
+          "id": 19,
+          "note": "D4",
+          "start": 4.478,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 3
+        },
+        {
+          "id": 20,
+          "note": "C5",
+          "start": 4.478,
+          "duration": 0.4,
+          "hand": "RH",
+          "measure": 3
+        },
+        {
+          "id": 21,
+          "note": "C3",
+          "start": 4.913,
+          "duration": 0.413,
+          "hand": "LH",
+          "measure": 4
+        },
+        {
+          "id": 22,
+          "note": "A#4",
+          "start": 4.913,
+          "duration": 0.4,
+          "hand": "RH",
+          "measure": 4
+        },
+        {
+          "id": 23,
+          "note": "D#3",
+          "start": 5.348,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 4
+        },
+        {
+          "id": 24,
+          "note": "G3",
+          "start": 5.348,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 4
+        },
+        {
+          "id": 25,
+          "note": "A4",
+          "start": 5.348,
+          "duration": 0.4,
+          "hand": "RH",
+          "measure": 4
+        },
+        {
+          "id": 26,
+          "note": "D#3",
+          "start": 5.783,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 4
+        },
+        {
+          "id": 27,
+          "note": "G3",
+          "start": 5.783,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 4
+        },
+        {
+          "id": 28,
+          "note": "G4",
+          "start": 5.783,
+          "duration": 0.4,
+          "hand": "RH",
+          "measure": 4
+        },
+        {
+          "id": 29,
+          "note": "D3",
+          "start": 6.217,
+          "duration": 0.413,
+          "hand": "LH",
+          "measure": 5
+        },
+        {
+          "id": 30,
+          "note": "A4",
+          "start": 6.217,
+          "duration": 1.196,
+          "hand": "RH",
+          "measure": 5
+        },
+        {
+          "id": 31,
+          "note": "F#3",
+          "start": 6.652,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 5
+        },
+        {
+          "id": 32,
+          "note": "C4",
+          "start": 6.652,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 5
+        },
+        {
+          "id": 33,
+          "note": "F#3",
+          "start": 7.087,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 5
+        },
+        {
+          "id": 34,
+          "note": "C4",
+          "start": 7.087,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 5
+        },
+        {
+          "id": 35,
+          "note": "D3",
+          "start": 7.522,
+          "duration": 0.413,
+          "hand": "LH",
+          "measure": 6
+        },
+        {
+          "id": 36,
+          "note": "D4",
+          "start": 7.522,
+          "duration": 0.4,
+          "hand": "RH",
+          "measure": 6
+        },
+        {
+          "id": 37,
+          "note": "F#3",
+          "start": 7.957,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 6
+        },
+        {
+          "id": 38,
+          "note": "C4",
+          "start": 7.957,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 6
+        },
+        {
+          "id": 39,
+          "note": "F#4",
+          "start": 7.957,
+          "duration": 0.4,
+          "hand": "RH",
+          "measure": 6
+        },
+        {
+          "id": 40,
+          "note": "F#3",
+          "start": 8.391,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 6
+        },
+        {
+          "id": 41,
+          "note": "C4",
+          "start": 8.391,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 6
+        },
+        {
+          "id": 42,
+          "note": "A4",
+          "start": 8.391,
+          "duration": 0.4,
+          "hand": "RH",
+          "measure": 6
+        },
+        {
+          "id": 43,
+          "note": "D3",
+          "start": 8.826,
+          "duration": 0.413,
+          "hand": "LH",
+          "measure": 7
+        },
+        {
+          "id": 44,
+          "note": "C5",
+          "start": 8.826,
+          "duration": 0.826,
+          "hand": "RH",
+          "measure": 7
+        },
+        {
+          "id": 45,
+          "note": "F#3",
+          "start": 9.261,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 7
+        },
+        {
+          "id": 46,
+          "note": "C4",
+          "start": 9.261,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 7
+        },
+        {
+          "id": 47,
+          "note": "F#3",
+          "start": 9.696,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 7
+        },
+        {
+          "id": 48,
+          "note": "C4",
+          "start": 9.696,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 7
+        },
+        {
+          "id": 49,
+          "note": "A#4",
+          "start": 9.696,
+          "duration": 0.4,
+          "hand": "RH",
+          "measure": 7
+        },
+        {
+          "id": 50,
+          "note": "G3",
+          "start": 10.13,
+          "duration": 0.413,
+          "hand": "LH",
+          "measure": 8
+        },
+        {
+          "id": 51,
+          "note": "A4",
+          "start": 10.13,
+          "duration": 0.4,
+          "hand": "RH",
+          "measure": 8
+        },
+        {
+          "id": 52,
+          "note": "A#3",
+          "start": 10.565,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 8
+        },
+        {
+          "id": 53,
+          "note": "D4",
+          "start": 10.565,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 8
+        },
+        {
+          "id": 54,
+          "note": "G4",
+          "start": 10.565,
+          "duration": 0.4,
+          "hand": "RH",
+          "measure": 8
+        },
+        {
+          "id": 55,
+          "note": "A#3",
+          "start": 11.0,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 8
+        },
+        {
+          "id": 56,
+          "note": "D4",
+          "start": 11.0,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 8
+        },
+        {
+          "id": 57,
+          "note": "F#4",
+          "start": 11.0,
+          "duration": 0.4,
+          "hand": "RH",
+          "measure": 8
+        },
+        {
+          "id": 58,
+          "note": "G3",
+          "start": 11.435,
+          "duration": 0.413,
+          "hand": "LH",
+          "measure": 9
+        },
+        {
+          "id": 59,
+          "note": "G4",
+          "start": 11.435,
+          "duration": 1.196,
+          "hand": "RH",
+          "measure": 9
+        },
+        {
+          "id": 60,
+          "note": "A#3",
+          "start": 11.87,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 9
+        },
+        {
+          "id": 61,
+          "note": "D4",
+          "start": 11.87,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 9
+        },
+        {
+          "id": 62,
+          "note": "A#3",
+          "start": 12.304,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 9
+        },
+        {
+          "id": 63,
+          "note": "D4",
+          "start": 12.304,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 9
+        },
+        {
+          "id": 64,
+          "note": "G3",
+          "start": 12.739,
+          "duration": 0.413,
+          "hand": "LH",
+          "measure": 10
+        },
+        {
+          "id": 65,
+          "note": "D4",
+          "start": 12.739,
+          "duration": 0.4,
+          "hand": "RH",
+          "measure": 10
+        },
+        {
+          "id": 66,
+          "note": "A#3",
+          "start": 13.174,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 10
+        },
+        {
+          "id": 67,
+          "note": "D4",
+          "start": 13.174,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 10
+        },
+        {
+          "id": 68,
+          "note": "G4",
+          "start": 13.174,
+          "duration": 0.4,
+          "hand": "RH",
+          "measure": 10
+        },
+        {
+          "id": 69,
+          "note": "A#3",
+          "start": 13.609,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 10
+        },
+        {
+          "id": 70,
+          "note": "D4",
+          "start": 13.609,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 10
+        },
+        {
+          "id": 71,
+          "note": "A#4",
+          "start": 13.609,
+          "duration": 0.4,
+          "hand": "RH",
+          "measure": 10
+        },
+        {
+          "id": 72,
+          "note": "G3",
+          "start": 14.043,
+          "duration": 0.413,
+          "hand": "LH",
+          "measure": 11
+        },
+        {
+          "id": 73,
+          "note": "D5",
+          "start": 14.043,
+          "duration": 0.826,
+          "hand": "RH",
+          "measure": 11
+        },
+        {
+          "id": 74,
+          "note": "A#3",
+          "start": 14.478,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 11
+        },
+        {
+          "id": 75,
+          "note": "D4",
+          "start": 14.478,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 11
+        },
+        {
+          "id": 76,
+          "note": "A#3",
+          "start": 14.913,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 11
+        },
+        {
+          "id": 77,
+          "note": "D4",
+          "start": 14.913,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 11
+        },
+        {
+          "id": 78,
+          "note": "C5",
+          "start": 14.913,
+          "duration": 0.4,
+          "hand": "RH",
+          "measure": 11
+        },
+        {
+          "id": 79,
+          "note": "C3",
+          "start": 15.348,
+          "duration": 0.413,
+          "hand": "LH",
+          "measure": 12
+        },
+        {
+          "id": 80,
+          "note": "D#5",
+          "start": 15.348,
+          "duration": 0.4,
+          "hand": "RH",
+          "measure": 12
+        },
+        {
+          "id": 81,
+          "note": "G3",
+          "start": 15.783,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 12
+        },
+        {
+          "id": 82,
+          "note": "C4",
+          "start": 15.783,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 12
+        },
+        {
+          "id": 83,
+          "note": "D5",
+          "start": 15.783,
+          "duration": 0.4,
+          "hand": "RH",
+          "measure": 12
+        },
+        {
+          "id": 84,
+          "note": "G3",
+          "start": 16.217,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 12
+        },
+        {
+          "id": 85,
+          "note": "C4",
+          "start": 16.217,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 12
+        },
+        {
+          "id": 86,
+          "note": "C5",
+          "start": 16.217,
+          "duration": 0.4,
+          "hand": "RH",
+          "measure": 12
+        },
+        {
+          "id": 87,
+          "note": "G3",
+          "start": 16.652,
+          "duration": 0.413,
+          "hand": "LH",
+          "measure": 13
+        },
+        {
+          "id": 88,
+          "note": "A#4",
+          "start": 16.652,
+          "duration": 0.826,
+          "hand": "RH",
+          "measure": 13
+        },
+        {
+          "id": 89,
+          "note": "A#3",
+          "start": 17.087,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 13
+        },
+        {
+          "id": 90,
+          "note": "D4",
+          "start": 17.087,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 13
+        },
+        {
+          "id": 91,
+          "note": "A#3",
+          "start": 17.522,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 13
+        },
+        {
+          "id": 92,
+          "note": "D4",
+          "start": 17.522,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 13
+        },
+        {
+          "id": 93,
+          "note": "A4",
+          "start": 17.522,
+          "duration": 0.4,
+          "hand": "RH",
+          "measure": 13
+        },
+        {
+          "id": 94,
+          "note": "C3",
+          "start": 17.957,
+          "duration": 0.413,
+          "hand": "LH",
+          "measure": 14
+        },
+        {
+          "id": 95,
+          "note": "G4",
+          "start": 17.957,
+          "duration": 0.4,
+          "hand": "RH",
+          "measure": 14
+        },
+        {
+          "id": 96,
+          "note": "A3",
+          "start": 18.391,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 14
+        },
+        {
+          "id": 97,
+          "note": "D#4",
+          "start": 18.391,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 14
+        },
+        {
+          "id": 98,
+          "note": "A4",
+          "start": 18.391,
+          "duration": 0.4,
+          "hand": "RH",
+          "measure": 14
+        },
+        {
+          "id": 99,
+          "note": "A3",
+          "start": 18.826,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 14
+        },
+        {
+          "id": 100,
+          "note": "D#4",
+          "start": 18.826,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 14
+        },
+        {
+          "id": 101,
+          "note": "A#4",
+          "start": 18.826,
+          "duration": 0.4,
+          "hand": "RH",
+          "measure": 14
+        },
+        {
+          "id": 102,
+          "note": "D3",
+          "start": 19.261,
+          "duration": 0.413,
+          "hand": "LH",
+          "measure": 15
+        },
+        {
+          "id": 103,
+          "note": "A4",
+          "start": 19.261,
+          "duration": 0.826,
+          "hand": "RH",
+          "measure": 15
+        },
+        {
+          "id": 104,
+          "note": "F#3",
+          "start": 19.696,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 15
+        },
+        {
+          "id": 105,
+          "note": "C4",
+          "start": 19.696,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 15
+        },
+        {
+          "id": 106,
+          "note": "F#3",
+          "start": 20.13,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 15
+        },
+        {
+          "id": 107,
+          "note": "C4",
+          "start": 20.13,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 15
+        },
+        {
+          "id": 108,
+          "note": "F#4",
+          "start": 20.13,
+          "duration": 0.4,
+          "hand": "RH",
+          "measure": 15
+        },
+        {
+          "id": 109,
+          "note": "G3",
+          "start": 20.565,
+          "duration": 0.413,
+          "hand": "LH",
+          "measure": 16
+        },
+        {
+          "id": 110,
+          "note": "G4",
+          "start": 20.565,
+          "duration": 1.196,
+          "hand": "RH",
+          "measure": 16
+        },
+        {
+          "id": 111,
+          "note": "A#3",
+          "start": 21.0,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 16
+        },
+        {
+          "id": 112,
+          "note": "D4",
+          "start": 21.0,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 16
+        },
+        {
+          "id": 113,
+          "note": "A#3",
+          "start": 21.435,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 16
+        },
+        {
+          "id": 114,
+          "note": "D4",
+          "start": 21.435,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 16
+        },
+        {
+          "id": 115,
+          "note": "G3",
+          "start": 21.87,
+          "duration": 0.413,
+          "hand": "LH",
+          "measure": 17
+        },
+        {
+          "id": 116,
+          "note": "G4",
+          "start": 21.87,
+          "duration": 0.4,
+          "hand": "RH",
+          "measure": 17
+        },
+        {
+          "id": 117,
+          "note": "A#3",
+          "start": 22.304,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 17
+        },
+        {
+          "id": 118,
+          "note": "D4",
+          "start": 22.304,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 17
+        },
+        {
+          "id": 119,
+          "note": "A#4",
+          "start": 22.304,
+          "duration": 0.4,
+          "hand": "RH",
+          "measure": 17
+        },
+        {
+          "id": 120,
+          "note": "A#3",
+          "start": 22.739,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 17
+        },
+        {
+          "id": 121,
+          "note": "D4",
+          "start": 22.739,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 17
+        },
+        {
+          "id": 122,
+          "note": "D5",
+          "start": 22.739,
+          "duration": 0.4,
+          "hand": "RH",
+          "measure": 17
+        },
+        {
+          "id": 123,
+          "note": "G3",
+          "start": 23.174,
+          "duration": 0.413,
+          "hand": "LH",
+          "measure": 18
+        },
+        {
+          "id": 124,
+          "note": "G5",
+          "start": 23.174,
+          "duration": 0.804,
+          "hand": "RH",
+          "measure": 18
+        },
+        {
+          "id": 125,
+          "note": "A#3",
+          "start": 23.609,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 18
+        },
+        {
+          "id": 126,
+          "note": "D4",
+          "start": 23.609,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 18
+        },
+        {
+          "id": 127,
+          "note": "A#3",
+          "start": 24.043,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 18
+        },
+        {
+          "id": 128,
+          "note": "D4",
+          "start": 24.043,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 18
+        },
+        {
+          "id": 129,
+          "note": "G5",
+          "start": 24.043,
+          "duration": 0.4,
+          "hand": "RH",
+          "measure": 18
+        },
+        {
+          "id": 130,
+          "note": "C3",
+          "start": 24.478,
+          "duration": 0.413,
+          "hand": "LH",
+          "measure": 19
+        },
+        {
+          "id": 131,
+          "note": "G5",
+          "start": 24.478,
+          "duration": 0.4,
+          "hand": "RH",
+          "measure": 19
+        },
+        {
+          "id": 132,
+          "note": "G3",
+          "start": 24.913,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 19
+        },
+        {
+          "id": 133,
+          "note": "C4",
+          "start": 24.913,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 19
+        },
+        {
+          "id": 134,
+          "note": "F5",
+          "start": 24.913,
+          "duration": 0.4,
+          "hand": "RH",
+          "measure": 19
+        },
+        {
+          "id": 135,
+          "note": "G3",
+          "start": 25.348,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 19
+        },
+        {
+          "id": 136,
+          "note": "C4",
+          "start": 25.348,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 19
+        },
+        {
+          "id": 137,
+          "note": "D#5",
+          "start": 25.348,
+          "duration": 0.4,
+          "hand": "RH",
+          "measure": 19
+        },
+        {
+          "id": 138,
+          "note": "F3",
+          "start": 25.783,
+          "duration": 0.413,
+          "hand": "LH",
+          "measure": 20
+        },
+        {
+          "id": 139,
+          "note": "F5",
+          "start": 25.783,
+          "duration": 1.196,
+          "hand": "RH",
+          "measure": 20
+        },
+        {
+          "id": 140,
+          "note": "A3",
+          "start": 26.217,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 20
+        },
+        {
+          "id": 141,
+          "note": "D#4",
+          "start": 26.217,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 20
+        },
+        {
+          "id": 142,
+          "note": "A3",
+          "start": 26.652,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 20
+        },
+        {
+          "id": 143,
+          "note": "D#4",
+          "start": 26.652,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 20
+        },
+        {
+          "id": 144,
+          "note": "F3",
+          "start": 27.087,
+          "duration": 0.413,
+          "hand": "LH",
+          "measure": 21
+        },
+        {
+          "id": 145,
+          "note": "F4",
+          "start": 27.087,
+          "duration": 0.4,
+          "hand": "RH",
+          "measure": 21
+        },
+        {
+          "id": 146,
+          "note": "A3",
+          "start": 27.522,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 21
+        },
+        {
+          "id": 147,
+          "note": "C4",
+          "start": 27.522,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 21
+        },
+        {
+          "id": 148,
+          "note": "A4",
+          "start": 27.522,
+          "duration": 0.4,
+          "hand": "RH",
+          "measure": 21
+        },
+        {
+          "id": 149,
+          "note": "A3",
+          "start": 27.957,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 21
+        },
+        {
+          "id": 150,
+          "note": "C4",
+          "start": 27.957,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 21
+        },
+        {
+          "id": 151,
+          "note": "C5",
+          "start": 27.957,
+          "duration": 0.4,
+          "hand": "RH",
+          "measure": 21
+        },
+        {
+          "id": 152,
+          "note": "F3",
+          "start": 28.391,
+          "duration": 0.413,
+          "hand": "LH",
+          "measure": 22
+        },
+        {
+          "id": 153,
+          "note": "F5",
+          "start": 28.391,
+          "duration": 0.804,
+          "hand": "RH",
+          "measure": 22
+        },
+        {
+          "id": 154,
+          "note": "A3",
+          "start": 28.826,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 22
+        },
+        {
+          "id": 155,
+          "note": "C4",
+          "start": 28.826,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 22
+        },
+        {
+          "id": 156,
+          "note": "A3",
+          "start": 29.261,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 22
+        },
+        {
+          "id": 157,
+          "note": "C4",
+          "start": 29.261,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 22
+        },
+        {
+          "id": 158,
+          "note": "F5",
+          "start": 29.261,
+          "duration": 0.4,
+          "hand": "RH",
+          "measure": 22
+        },
+        {
+          "id": 159,
+          "note": "F3",
+          "start": 29.696,
+          "duration": 0.413,
+          "hand": "LH",
+          "measure": 23
+        },
+        {
+          "id": 160,
+          "note": "F5",
+          "start": 29.696,
+          "duration": 0.4,
+          "hand": "RH",
+          "measure": 23
+        },
+        {
+          "id": 161,
+          "note": "A#3",
+          "start": 30.13,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 23
+        },
+        {
+          "id": 162,
+          "note": "D4",
+          "start": 30.13,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 23
+        },
+        {
+          "id": 163,
+          "note": "D#5",
+          "start": 30.13,
+          "duration": 0.4,
+          "hand": "RH",
+          "measure": 23
+        },
+        {
+          "id": 164,
+          "note": "A#3",
+          "start": 30.565,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 23
+        },
+        {
+          "id": 165,
+          "note": "D4",
+          "start": 30.565,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 23
+        },
+        {
+          "id": 166,
+          "note": "D5",
+          "start": 30.565,
+          "duration": 0.4,
+          "hand": "RH",
+          "measure": 23
+        },
+        {
+          "id": 167,
+          "note": "D#3",
+          "start": 31.0,
+          "duration": 0.413,
+          "hand": "LH",
+          "measure": 24
+        },
+        {
+          "id": 168,
+          "note": "D#5",
+          "start": 31.0,
+          "duration": 1.196,
+          "hand": "RH",
+          "measure": 24
+        },
+        {
+          "id": 169,
+          "note": "G3",
+          "start": 31.435,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 24
+        },
+        {
+          "id": 170,
+          "note": "A#3",
+          "start": 31.435,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 24
+        },
+        {
+          "id": 171,
+          "note": "G3",
+          "start": 31.87,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 24
+        },
+        {
+          "id": 172,
+          "note": "A#3",
+          "start": 31.87,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 24
+        },
+        {
+          "id": 173,
+          "note": "D#3",
+          "start": 32.304,
+          "duration": 0.413,
+          "hand": "LH",
+          "measure": 25
+        },
+        {
+          "id": 174,
+          "note": "D#4",
+          "start": 32.304,
+          "duration": 0.4,
+          "hand": "RH",
+          "measure": 25
+        },
+        {
+          "id": 175,
+          "note": "G3",
+          "start": 32.739,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 25
+        },
+        {
+          "id": 176,
+          "note": "A#3",
+          "start": 32.739,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 25
+        },
+        {
+          "id": 177,
+          "note": "G4",
+          "start": 32.739,
+          "duration": 0.4,
+          "hand": "RH",
+          "measure": 25
+        },
+        {
+          "id": 178,
+          "note": "G3",
+          "start": 33.174,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 25
+        },
+        {
+          "id": 179,
+          "note": "A#3",
+          "start": 33.174,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 25
+        },
+        {
+          "id": 180,
+          "note": "A#4",
+          "start": 33.174,
+          "duration": 0.4,
+          "hand": "RH",
+          "measure": 25
+        },
+        {
+          "id": 181,
+          "note": "C3",
+          "start": 33.609,
+          "duration": 0.413,
+          "hand": "LH",
+          "measure": 26
+        },
+        {
+          "id": 182,
+          "note": "D#5",
+          "start": 33.609,
+          "duration": 0.804,
+          "hand": "RH",
+          "measure": 26
+        },
+        {
+          "id": 183,
+          "note": "G3",
+          "start": 34.043,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 26
+        },
+        {
+          "id": 184,
+          "note": "C4",
+          "start": 34.043,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 26
+        },
+        {
+          "id": 185,
+          "note": "G3",
+          "start": 34.478,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 26
+        },
+        {
+          "id": 186,
+          "note": "C4",
+          "start": 34.478,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 26
+        },
+        {
+          "id": 187,
+          "note": "D#5",
+          "start": 34.478,
+          "duration": 0.4,
+          "hand": "RH",
+          "measure": 26
+        },
+        {
+          "id": 188,
+          "note": "C3",
+          "start": 34.913,
+          "duration": 0.413,
+          "hand": "LH",
+          "measure": 27
+        },
+        {
+          "id": 189,
+          "note": "D#5",
+          "start": 34.913,
+          "duration": 0.4,
+          "hand": "RH",
+          "measure": 27
+        },
+        {
+          "id": 190,
+          "note": "A3",
+          "start": 35.348,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 27
+        },
+        {
+          "id": 191,
+          "note": "D#4",
+          "start": 35.348,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 27
+        },
+        {
+          "id": 192,
+          "note": "D5",
+          "start": 35.348,
+          "duration": 0.4,
+          "hand": "RH",
+          "measure": 27
+        },
+        {
+          "id": 193,
+          "note": "A3",
+          "start": 35.783,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 27
+        },
+        {
+          "id": 194,
+          "note": "D#4",
+          "start": 35.783,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 27
+        },
+        {
+          "id": 195,
+          "note": "C5",
+          "start": 35.783,
+          "duration": 0.4,
+          "hand": "RH",
+          "measure": 27
+        },
+        {
+          "id": 196,
+          "note": "D3",
+          "start": 36.217,
+          "duration": 0.413,
+          "hand": "LH",
+          "measure": 28
+        },
+        {
+          "id": 197,
+          "note": "D5",
+          "start": 36.217,
+          "duration": 1.196,
+          "hand": "RH",
+          "measure": 28
+        },
+        {
+          "id": 198,
+          "note": "F#3",
+          "start": 36.652,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 28
+        },
+        {
+          "id": 199,
+          "note": "C4",
+          "start": 36.652,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 28
+        },
+        {
+          "id": 200,
+          "note": "F#3",
+          "start": 37.087,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 28
+        },
+        {
+          "id": 201,
+          "note": "C4",
+          "start": 37.087,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 28
+        },
+        {
+          "id": 202,
+          "note": "D3",
+          "start": 37.522,
+          "duration": 0.413,
+          "hand": "LH",
+          "measure": 29
+        },
+        {
+          "id": 203,
+          "note": "D4",
+          "start": 37.522,
+          "duration": 0.4,
+          "hand": "RH",
+          "measure": 29
+        },
+        {
+          "id": 204,
+          "note": "F#3",
+          "start": 37.957,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 29
+        },
+        {
+          "id": 205,
+          "note": "C4",
+          "start": 37.957,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 29
+        },
+        {
+          "id": 206,
+          "note": "F#4",
+          "start": 37.957,
+          "duration": 0.4,
+          "hand": "RH",
+          "measure": 29
+        },
+        {
+          "id": 207,
+          "note": "F#3",
+          "start": 38.391,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 29
+        },
+        {
+          "id": 208,
+          "note": "C4",
+          "start": 38.391,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 29
+        },
+        {
+          "id": 209,
+          "note": "A4",
+          "start": 38.391,
+          "duration": 0.4,
+          "hand": "RH",
+          "measure": 29
+        },
+        {
+          "id": 210,
+          "note": "D3",
+          "start": 38.826,
+          "duration": 0.413,
+          "hand": "LH",
+          "measure": 30
+        },
+        {
+          "id": 211,
+          "note": "D5",
+          "start": 38.826,
+          "duration": 0.804,
+          "hand": "RH",
+          "measure": 30
+        },
+        {
+          "id": 212,
+          "note": "F#3",
+          "start": 39.261,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 30
+        },
+        {
+          "id": 213,
+          "note": "C4",
+          "start": 39.261,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 30
+        },
+        {
+          "id": 214,
+          "note": "F#3",
+          "start": 39.696,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 30
+        },
+        {
+          "id": 215,
+          "note": "C4",
+          "start": 39.696,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 30
+        },
+        {
+          "id": 216,
+          "note": "C5",
+          "start": 39.696,
+          "duration": 0.4,
+          "hand": "RH",
+          "measure": 30
+        },
+        {
+          "id": 217,
+          "note": "D3",
+          "start": 40.13,
+          "duration": 0.413,
+          "hand": "LH",
+          "measure": 31
+        },
+        {
+          "id": 218,
+          "note": "A#4",
+          "start": 40.13,
+          "duration": 0.4,
+          "hand": "RH",
+          "measure": 31
+        },
+        {
+          "id": 219,
+          "note": "F#3",
+          "start": 40.565,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 31
+        },
+        {
+          "id": 220,
+          "note": "C4",
+          "start": 40.565,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 31
+        },
+        {
+          "id": 221,
+          "note": "A4",
+          "start": 40.565,
+          "duration": 0.4,
+          "hand": "RH",
+          "measure": 31
+        },
+        {
+          "id": 222,
+          "note": "F#3",
+          "start": 41.0,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 31
+        },
+        {
+          "id": 223,
+          "note": "C4",
+          "start": 41.0,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 31
+        },
+        {
+          "id": 224,
+          "note": "F#4",
+          "start": 41.0,
+          "duration": 0.4,
+          "hand": "RH",
+          "measure": 31
+        },
+        {
+          "id": 225,
+          "note": "G3",
+          "start": 41.435,
+          "duration": 0.413,
+          "hand": "LH",
+          "measure": 32
+        },
+        {
+          "id": 226,
+          "note": "G4",
+          "start": 41.435,
+          "duration": 1.196,
+          "hand": "RH",
+          "measure": 32
+        },
+        {
+          "id": 227,
+          "note": "A#3",
+          "start": 41.87,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 32
+        },
+        {
+          "id": 228,
+          "note": "D4",
+          "start": 41.87,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 32
+        },
+        {
+          "id": 229,
+          "note": "A#3",
+          "start": 42.304,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 32
+        },
+        {
+          "id": 230,
+          "note": "D4",
+          "start": 42.304,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 32
+        },
+        {
+          "id": 231,
+          "note": "G3",
+          "start": 42.739,
+          "duration": 0.413,
+          "hand": "LH",
+          "measure": 33
+        },
+        {
+          "id": 232,
+          "note": "D5",
+          "start": 42.739,
+          "duration": 0.2,
+          "hand": "RH",
+          "measure": 33
+        },
+        {
+          "id": 233,
+          "note": "D#5",
+          "start": 42.957,
+          "duration": 0.2,
+          "hand": "RH",
+          "measure": 33
+        },
+        {
+          "id": 234,
+          "note": "A#3",
+          "start": 43.174,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 33
+        },
+        {
+          "id": 235,
+          "note": "D4",
+          "start": 43.174,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 33
+        },
+        {
+          "id": 236,
+          "note": "D5",
+          "start": 43.174,
+          "duration": 0.2,
+          "hand": "RH",
+          "measure": 33
+        },
+        {
+          "id": 237,
+          "note": "D#5",
+          "start": 43.391,
+          "duration": 0.2,
+          "hand": "RH",
+          "measure": 33
+        },
+        {
+          "id": 238,
+          "note": "A#3",
+          "start": 43.609,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 33
+        },
+        {
+          "id": 239,
+          "note": "D4",
+          "start": 43.609,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 33
+        },
+        {
+          "id": 240,
+          "note": "D5",
+          "start": 43.609,
+          "duration": 0.2,
+          "hand": "RH",
+          "measure": 33
+        },
+        {
+          "id": 241,
+          "note": "C5",
+          "start": 43.826,
+          "duration": 0.2,
+          "hand": "RH",
+          "measure": 33
+        },
+        {
+          "id": 242,
+          "note": "C3",
+          "start": 44.043,
+          "duration": 0.413,
+          "hand": "LH",
+          "measure": 34
+        },
+        {
+          "id": 243,
+          "note": "D#5",
+          "start": 44.043,
+          "duration": 0.804,
+          "hand": "RH",
+          "measure": 34
+        },
+        {
+          "id": 244,
+          "note": "G3",
+          "start": 44.478,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 34
+        },
+        {
+          "id": 245,
+          "note": "C4",
+          "start": 44.478,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 34
+        },
+        {
+          "id": 246,
+          "note": "G3",
+          "start": 44.913,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 34
+        },
+        {
+          "id": 247,
+          "note": "C4",
+          "start": 44.913,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 34
+        },
+        {
+          "id": 248,
+          "note": "D5",
+          "start": 44.913,
+          "duration": 0.4,
+          "hand": "RH",
+          "measure": 34
+        },
+        {
+          "id": 249,
+          "note": "F3",
+          "start": 45.348,
+          "duration": 0.413,
+          "hand": "LH",
+          "measure": 35
+        },
+        {
+          "id": 250,
+          "note": "C5",
+          "start": 45.348,
+          "duration": 0.2,
+          "hand": "RH",
+          "measure": 35
+        },
+        {
+          "id": 251,
+          "note": "D5",
+          "start": 45.565,
+          "duration": 0.2,
+          "hand": "RH",
+          "measure": 35
+        },
+        {
+          "id": 252,
+          "note": "A3",
+          "start": 45.783,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 35
+        },
+        {
+          "id": 253,
+          "note": "D#4",
+          "start": 45.783,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 35
+        },
+        {
+          "id": 254,
+          "note": "C5",
+          "start": 45.783,
+          "duration": 0.2,
+          "hand": "RH",
+          "measure": 35
+        },
+        {
+          "id": 255,
+          "note": "D5",
+          "start": 46.0,
+          "duration": 0.2,
+          "hand": "RH",
+          "measure": 35
+        },
+        {
+          "id": 256,
+          "note": "A3",
+          "start": 46.217,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 35
+        },
+        {
+          "id": 257,
+          "note": "D#4",
+          "start": 46.217,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 35
+        },
+        {
+          "id": 258,
+          "note": "C5",
+          "start": 46.217,
+          "duration": 0.2,
+          "hand": "RH",
+          "measure": 35
+        },
+        {
+          "id": 259,
+          "note": "A#4",
+          "start": 46.435,
+          "duration": 0.2,
+          "hand": "RH",
+          "measure": 35
+        },
+        {
+          "id": 260,
+          "note": "F3",
+          "start": 46.652,
+          "duration": 0.413,
+          "hand": "LH",
+          "measure": 36
+        },
+        {
+          "id": 261,
+          "note": "D5",
+          "start": 46.652,
+          "duration": 0.804,
+          "hand": "RH",
+          "measure": 36
+        },
+        {
+          "id": 262,
+          "note": "A#3",
+          "start": 47.087,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 36
+        },
+        {
+          "id": 263,
+          "note": "D4",
+          "start": 47.087,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 36
+        },
+        {
+          "id": 264,
+          "note": "A#3",
+          "start": 47.522,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 36
+        },
+        {
+          "id": 265,
+          "note": "D4",
+          "start": 47.522,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 36
+        },
+        {
+          "id": 266,
+          "note": "C5",
+          "start": 47.522,
+          "duration": 0.4,
+          "hand": "RH",
+          "measure": 36
+        },
+        {
+          "id": 267,
+          "note": "D#3",
+          "start": 47.957,
+          "duration": 0.413,
+          "hand": "LH",
+          "measure": 37
+        },
+        {
+          "id": 268,
+          "note": "A#4",
+          "start": 47.957,
+          "duration": 0.2,
+          "hand": "RH",
+          "measure": 37
+        },
+        {
+          "id": 269,
+          "note": "C5",
+          "start": 48.174,
+          "duration": 0.2,
+          "hand": "RH",
+          "measure": 37
+        },
+        {
+          "id": 270,
+          "note": "G3",
+          "start": 48.391,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 37
+        },
+        {
+          "id": 271,
+          "note": "A#3",
+          "start": 48.391,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 37
+        },
+        {
+          "id": 272,
+          "note": "A#4",
+          "start": 48.391,
+          "duration": 0.2,
+          "hand": "RH",
+          "measure": 37
+        },
+        {
+          "id": 273,
+          "note": "C5",
+          "start": 48.609,
+          "duration": 0.2,
+          "hand": "RH",
+          "measure": 37
+        },
+        {
+          "id": 274,
+          "note": "G3",
+          "start": 48.826,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 37
+        },
+        {
+          "id": 275,
+          "note": "A#3",
+          "start": 48.826,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 37
+        },
+        {
+          "id": 276,
+          "note": "A#4",
+          "start": 48.826,
+          "duration": 0.2,
+          "hand": "RH",
+          "measure": 37
+        },
+        {
+          "id": 277,
+          "note": "A4",
+          "start": 49.043,
+          "duration": 0.2,
+          "hand": "RH",
+          "measure": 37
+        },
+        {
+          "id": 278,
+          "note": "C3",
+          "start": 49.261,
+          "duration": 0.413,
+          "hand": "LH",
+          "measure": 38
+        },
+        {
+          "id": 279,
+          "note": "D#5",
+          "start": 49.261,
+          "duration": 0.609,
+          "hand": "RH",
+          "measure": 38
+        },
+        {
+          "id": 280,
+          "note": "G3",
+          "start": 49.696,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 38
+        },
+        {
+          "id": 281,
+          "note": "C4",
+          "start": 49.696,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 38
+        },
+        {
+          "id": 282,
+          "note": "D5",
+          "start": 49.913,
+          "duration": 0.2,
+          "hand": "RH",
+          "measure": 38
+        },
+        {
+          "id": 283,
+          "note": "G3",
+          "start": 50.13,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 38
+        },
+        {
+          "id": 284,
+          "note": "C4",
+          "start": 50.13,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 38
+        },
+        {
+          "id": 285,
+          "note": "C5",
+          "start": 50.13,
+          "duration": 0.4,
+          "hand": "RH",
+          "measure": 38
+        },
+        {
+          "id": 286,
+          "note": "D3",
+          "start": 50.565,
+          "duration": 0.413,
+          "hand": "LH",
+          "measure": 39
+        },
+        {
+          "id": 287,
+          "note": "A#4",
+          "start": 50.565,
+          "duration": 0.4,
+          "hand": "RH",
+          "measure": 39
+        },
+        {
+          "id": 288,
+          "note": "F#3",
+          "start": 51.0,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 39
+        },
+        {
+          "id": 289,
+          "note": "C4",
+          "start": 51.0,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 39
+        },
+        {
+          "id": 290,
+          "note": "A4",
+          "start": 51.0,
+          "duration": 0.4,
+          "hand": "RH",
+          "measure": 39
+        },
+        {
+          "id": 291,
+          "note": "F#3",
+          "start": 51.435,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 39
+        },
+        {
+          "id": 292,
+          "note": "C4",
+          "start": 51.435,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 39
+        },
+        {
+          "id": 293,
+          "note": "G4",
+          "start": 51.435,
+          "duration": 0.4,
+          "hand": "RH",
+          "measure": 39
+        },
+        {
+          "id": 294,
+          "note": "D3",
+          "start": 51.87,
+          "duration": 1.13,
+          "hand": "LH",
+          "measure": 40
+        },
+        {
+          "id": 295,
+          "note": "F#3",
+          "start": 51.87,
+          "duration": 1.13,
+          "hand": "LH",
+          "measure": 40
+        },
+        {
+          "id": 296,
+          "note": "C4",
+          "start": 51.87,
+          "duration": 1.13,
+          "hand": "LH",
+          "measure": 40
+        },
+        {
+          "id": 297,
+          "note": "A4",
+          "start": 51.87,
+          "duration": 1.087,
+          "hand": "RH",
+          "measure": 40
+        },
+        {
+          "id": 298,
+          "note": "G3",
+          "start": 53.174,
+          "duration": 0.413,
+          "hand": "LH",
+          "measure": 41
+        },
+        {
+          "id": 299,
+          "note": "G4",
+          "start": 53.174,
+          "duration": 0.4,
+          "hand": "RH",
+          "measure": 41
+        },
+        {
+          "id": 300,
+          "note": "A#3",
+          "start": 53.609,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 41
+        },
+        {
+          "id": 301,
+          "note": "D4",
+          "start": 53.609,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 41
+        },
+        {
+          "id": 302,
+          "note": "A#4",
+          "start": 53.609,
+          "duration": 0.4,
+          "hand": "RH",
+          "measure": 41
+        },
+        {
+          "id": 303,
+          "note": "A#3",
+          "start": 54.043,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 41
+        },
+        {
+          "id": 304,
+          "note": "D4",
+          "start": 54.043,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 41
+        },
+        {
+          "id": 305,
+          "note": "D5",
+          "start": 54.043,
+          "duration": 0.4,
+          "hand": "RH",
+          "measure": 41
+        },
+        {
+          "id": 306,
+          "note": "G3",
+          "start": 54.478,
+          "duration": 0.413,
+          "hand": "LH",
+          "measure": 42
+        },
+        {
+          "id": 307,
+          "note": "A#4",
+          "start": 54.478,
+          "duration": 0.804,
+          "hand": "RH",
+          "measure": 42
+        },
+        {
+          "id": 308,
+          "note": "G5",
+          "start": 54.478,
+          "duration": 0.804,
+          "hand": "RH",
+          "measure": 42
+        },
+        {
+          "id": 309,
+          "note": "A#3",
+          "start": 54.913,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 42
+        },
+        {
+          "id": 310,
+          "note": "D4",
+          "start": 54.913,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 42
+        },
+        {
+          "id": 311,
+          "note": "A#3",
+          "start": 55.348,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 42
+        },
+        {
+          "id": 312,
+          "note": "D4",
+          "start": 55.348,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 42
+        },
+        {
+          "id": 313,
+          "note": "G5",
+          "start": 55.348,
+          "duration": 0.4,
+          "hand": "RH",
+          "measure": 42
+        },
+        {
+          "id": 314,
+          "note": "C3",
+          "start": 55.783,
+          "duration": 0.413,
+          "hand": "LH",
+          "measure": 43
+        },
+        {
+          "id": 315,
+          "note": "G5",
+          "start": 55.783,
+          "duration": 0.4,
+          "hand": "RH",
+          "measure": 43
+        },
+        {
+          "id": 316,
+          "note": "G3",
+          "start": 56.217,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 43
+        },
+        {
+          "id": 317,
+          "note": "C4",
+          "start": 56.217,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 43
+        },
+        {
+          "id": 318,
+          "note": "F5",
+          "start": 56.217,
+          "duration": 0.4,
+          "hand": "RH",
+          "measure": 43
+        },
+        {
+          "id": 319,
+          "note": "G3",
+          "start": 56.652,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 43
+        },
+        {
+          "id": 320,
+          "note": "C4",
+          "start": 56.652,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 43
+        },
+        {
+          "id": 321,
+          "note": "D#5",
+          "start": 56.652,
+          "duration": 0.4,
+          "hand": "RH",
+          "measure": 43
+        },
+        {
+          "id": 322,
+          "note": "D#3",
+          "start": 57.087,
+          "duration": 0.413,
+          "hand": "LH",
+          "measure": 44
+        },
+        {
+          "id": 323,
+          "note": "G4",
+          "start": 57.087,
+          "duration": 0.804,
+          "hand": "RH",
+          "measure": 44
+        },
+        {
+          "id": 324,
+          "note": "D5",
+          "start": 57.087,
+          "duration": 0.804,
+          "hand": "RH",
+          "measure": 44
+        },
+        {
+          "id": 325,
+          "note": "G3",
+          "start": 57.522,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 44
+        },
+        {
+          "id": 326,
+          "note": "A#3",
+          "start": 57.522,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 44
+        },
+        {
+          "id": 327,
+          "note": "G3",
+          "start": 57.957,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 44
+        },
+        {
+          "id": 328,
+          "note": "A#3",
+          "start": 57.957,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 44
+        },
+        {
+          "id": 329,
+          "note": "C5",
+          "start": 57.957,
+          "duration": 0.4,
+          "hand": "RH",
+          "measure": 44
+        },
+        {
+          "id": 330,
+          "note": "C3",
+          "start": 58.391,
+          "duration": 0.413,
+          "hand": "LH",
+          "measure": 45
+        },
+        {
+          "id": 331,
+          "note": "A#4",
+          "start": 58.391,
+          "duration": 0.4,
+          "hand": "RH",
+          "measure": 45
+        },
+        {
+          "id": 332,
+          "note": "G3",
+          "start": 58.826,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 45
+        },
+        {
+          "id": 333,
+          "note": "C4",
+          "start": 58.826,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 45
+        },
+        {
+          "id": 334,
+          "note": "A4",
+          "start": 58.826,
+          "duration": 0.4,
+          "hand": "RH",
+          "measure": 45
+        },
+        {
+          "id": 335,
+          "note": "G3",
+          "start": 59.261,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 45
+        },
+        {
+          "id": 336,
+          "note": "C4",
+          "start": 59.261,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 45
+        },
+        {
+          "id": 337,
+          "note": "G4",
+          "start": 59.261,
+          "duration": 0.4,
+          "hand": "RH",
+          "measure": 45
+        },
+        {
+          "id": 338,
+          "note": "D3",
+          "start": 59.696,
+          "duration": 0.413,
+          "hand": "LH",
+          "measure": 46
+        },
+        {
+          "id": 339,
+          "note": "F#4",
+          "start": 59.696,
+          "duration": 0.804,
+          "hand": "RH",
+          "measure": 46
+        },
+        {
+          "id": 340,
+          "note": "A4",
+          "start": 59.696,
+          "duration": 0.804,
+          "hand": "RH",
+          "measure": 46
+        },
+        {
+          "id": 341,
+          "note": "F#3",
+          "start": 60.13,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 46
+        },
+        {
+          "id": 342,
+          "note": "C4",
+          "start": 60.13,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 46
+        },
+        {
+          "id": 343,
+          "note": "F#3",
+          "start": 60.565,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 46
+        },
+        {
+          "id": 344,
+          "note": "C4",
+          "start": 60.565,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 46
+        },
+        {
+          "id": 345,
+          "note": "F#4",
+          "start": 60.565,
+          "duration": 0.4,
+          "hand": "RH",
+          "measure": 46
+        },
+        {
+          "id": 346,
+          "note": "G3",
+          "start": 61.0,
+          "duration": 0.413,
+          "hand": "LH",
+          "measure": 47
+        },
+        {
+          "id": 347,
+          "note": "G4",
+          "start": 61.0,
+          "duration": 0.804,
+          "hand": "RH",
+          "measure": 47
+        },
+        {
+          "id": 348,
+          "note": "A#4",
+          "start": 61.0,
+          "duration": 0.804,
+          "hand": "RH",
+          "measure": 47
+        },
+        {
+          "id": 349,
+          "note": "A#3",
+          "start": 61.435,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 47
+        },
+        {
+          "id": 350,
+          "note": "D4",
+          "start": 61.435,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 47
+        },
+        {
+          "id": 351,
+          "note": "A#3",
+          "start": 61.87,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 47
+        },
+        {
+          "id": 352,
+          "note": "D4",
+          "start": 61.87,
+          "duration": 0.313,
+          "hand": "LH",
+          "measure": 47
+        },
+        {
+          "id": 353,
+          "note": "D5",
+          "start": 61.87,
+          "duration": 0.4,
+          "hand": "RH",
+          "measure": 47
+        },
+        {
+          "id": 354,
+          "note": "G3",
+          "start": 62.304,
+          "duration": 1.239,
+          "hand": "LH",
+          "measure": 48
+        },
+        {
+          "id": 355,
+          "note": "D4",
+          "start": 62.304,
+          "duration": 1.239,
+          "hand": "LH",
+          "measure": 48
+        },
+        {
+          "id": 356,
+          "note": "G4",
+          "start": 62.304,
+          "duration": 1.239,
+          "hand": "RH",
+          "measure": 48
+        },
+        {
+          "id": 357,
+          "note": "A#4",
+          "start": 62.304,
+          "duration": 1.239,
+          "hand": "RH",
+          "measure": 48
+        },
+        {
+          "id": 358,
+          "note": "G5",
+          "start": 62.304,
+          "duration": 1.239,
+          "hand": "RH",
+          "measure": 48
+        }
+      ]
+    },
+    {
       "id": "ai_1798216126015",
       "title": "Flower Dance - DJ Okawari (캇파캇파 ver.)",
       "difficulty": "보통",
