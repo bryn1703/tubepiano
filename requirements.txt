@@ -1,0 +1,13 @@
+# TubePiano PC 채보 도구 필수 패키지
+fastapi>=0.110.0
+uvicorn>=0.29.0
+python-multipart>=0.0.9
+yt-dlp>=2024.10.0
+numpy>=1.26.0
+scipy>=1.12.0
+librosa>=0.10.2
+soundfile>=0.12.1
+av>=12.0.0
+
+# (선택 - 최고 정확도 Spotify AI 모델, Python 3.10~3.11 권장)
+# basic-pitch>=0.3.3
