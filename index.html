@@ -2787,6 +2787,8 @@
             updateHandModeUI();
             updateKeyRangeButtonUI();
             renderPianoKeyboard();
+            resizeCanvas();
+            drawFallingNotes();
             state.lastFrameTime = performance.now();
 
             if (!silent) {
@@ -2869,25 +2871,32 @@
                 el.dataset.note = wk.note;
 
                 if (isCompact88) {
-                    // 88건반/광역 모드: C(도) 건반에만 깔끔한 옥타브 표기 (기준 도 C4 강조)
+                    // 88건반/광역 모드: 모든 옥타브의 도(C)·미(E)·솔(G)에 깔끔한 한글 계이름 표기
                     if (wk.isMiddleC) {
                         el.innerHTML = `
-                            <span class="w-1.5 h-1.5 rounded-full bg-sky-500 mb-1"></span>
-                            <span class="text-[9px] sm:text-[10px] font-extrabold text-sky-700 leading-none">C4</span>
+                            <span class="w-1.5 h-1.5 rounded-full bg-sky-500 mb-0.5"></span>
+                            <span class="text-[9px] sm:text-[10px] font-extrabold text-sky-700 leading-none">도</span>
+                            <span class="text-[8px] font-extrabold text-sky-500 leading-none mt-0.5">4</span>
                         `;
                     } else if (wk.pitchClass === 'C') {
-                        el.innerHTML = `<span class="text-[8px] sm:text-[9px] font-bold text-slate-400 leading-none">C${wk.octave}</span>`;
+                        el.innerHTML = `
+                            <span class="text-[9px] sm:text-[10px] font-extrabold text-slate-700 leading-none">도</span>
+                            <span class="text-[8px] font-bold text-slate-400 leading-none mt-0.5">${wk.octave}</span>
+                        `;
+                    } else if (wk.pitchClass === 'E' || wk.pitchClass === 'G') {
+                        el.innerHTML = `<span class="text-[9px] sm:text-[10px] font-bold text-slate-500 leading-none">${wk.ko}</span>`;
                     } else {
                         el.innerHTML = '';
                     }
                 } else {
+                    const isDoMiSol = wk.pitchClass === 'C' || wk.pitchClass === 'E' || wk.pitchClass === 'G';
                     const fontSizeClass = isLargeMode ? 'text-xl sm:text-2xl' : 'text-xs sm:text-sm';
                     const badge = wk.isMiddleC
-                        ? `<span class="text-[9px] px-1.5 py-0.5 rounded-full bg-sky-100 text-sky-700 font-extrabold mb-1 border border-sky-200">C4</span>`
+                        ? `<span class="text-[9px] px-1.5 py-0.5 rounded-full bg-sky-100 text-sky-700 font-extrabold mb-1 border border-sky-200">도4</span>`
                         : '';
                     el.innerHTML = `
                         ${badge}
-                        <span class="font-display ${fontSizeClass} text-slate-800 leading-none">${wk.ko}</span>
+                        <span class="font-display ${fontSizeClass} ${isDoMiSol ? 'text-slate-900' : 'text-slate-400'} leading-none">${wk.ko}</span>
                         <span class="text-[9px] font-bold text-slate-400 mt-0.5">${wk.octave}</span>
                     `;
                 }
@@ -3544,7 +3553,11 @@
         }
 
         function drawThemeBackground(w, h) {
-            ctx.clearRect(0, 0, w, h);
+            const dpr = window.devicePixelRatio || 1;
+            ctx.setTransform(1, 0, 0, 1, 0, 0);
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
             const theme = getActiveTheme();
             const grad = ctx.createLinearGradient(0, 0, 0, h);
             grad.addColorStop(0, theme.canvasTop);
@@ -3639,6 +3652,15 @@
             const w = wrapper.clientWidth;
             const h = wrapper.clientHeight;
             if (w === 0 || h === 0) return;
+
+            // 손 모드 전환·상단 바 줄바꿈 등으로 캔버스 크기가 바뀌면 즉시 동기화 (잔상 원천 차단)
+            const dpr = window.devicePixelRatio || 1;
+            const targetW = Math.round(w * dpr);
+            const targetH = Math.round(h * dpr);
+            if (canvas.width !== targetW || canvas.height !== targetH) {
+                canvas.width = targetW;
+                canvas.height = targetH;
+            }
 
             drawThemeBackground(w, h);
 
