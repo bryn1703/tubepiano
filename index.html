@@ -495,9 +495,11 @@
             <div class="flex items-center gap-1.5 shrink-0 flex-wrap">
                 <div class="flex items-center gap-1 bg-white border border-amber-300 rounded-xl px-2 py-1 text-xs font-bold text-amber-800">
                     <span title="마디 구간 반복">🔁</span>
+                    <button id="btn-loop-prev" type="button" class="tactile-btn px-1.5 py-0.5 rounded-lg bg-amber-50 hover:bg-amber-200 text-amber-800 font-extrabold text-[11px] transition" title="이전 마디 구간으로 이동">◀</button>
                     <select id="loop-start-measure" class="bg-amber-50 border border-amber-200 rounded-lg px-1.5 py-0.5 text-xs font-extrabold text-amber-900 focus:outline-none cursor-pointer" title="반복 시작 마디"></select>
                     <span class="text-amber-500">~</span>
                     <select id="loop-end-measure" class="bg-amber-50 border border-amber-200 rounded-lg px-1.5 py-0.5 text-xs font-extrabold text-amber-900 focus:outline-none cursor-pointer" title="반복 끝 마디"></select>
+                    <button id="btn-loop-next" type="button" class="tactile-btn px-1.5 py-0.5 rounded-lg bg-amber-50 hover:bg-amber-200 text-amber-800 font-extrabold text-[11px] transition" title="다음 마디 구간으로 이동">▶</button>
                     <button id="btn-measure-loop-toggle" type="button" class="tactile-btn ml-1 px-2 py-0.5 rounded-lg bg-slate-100 hover:bg-amber-100 text-slate-600 font-extrabold text-xs transition">
                         OFF
                     </button>
@@ -1182,7 +1184,7 @@
             isDraggingTimeline: false,
             lastFrameTime: performance.now(),
             lastUserInteractionTime: 0,
-            keyRangeMode: '88key', // '88key' (A0~C8 풀 88건반) | 'song-fit' (곡 음역 자동 맞춤)
+            keyRangeMode: 'song-fit', // 'song-fit' (반복 마디·손 자동 확대) | '88key' (A0~C8 풀 88건반)
             micActive: false,
             micSensitivity: 6,
             micOctaveTolerant: false,
@@ -1212,9 +1214,23 @@
 
         function getVisibleKeys() {
             if (state.keyRangeMode === 'song-fit' && state.activeSong && state.activeSong.notes && state.activeSong.notes.length > 0) {
+                let targetNotes = state.activeSong.notes;
+
+                // 1) 마디 반복 ON이면 해당 반복 마디 구간에 등장하는 음표만 기준으로 확대
+                if (state.measureLoopEnabled && state.loopA !== null && state.loopB !== null && state.loopB > state.loopA) {
+                    const loopNotes = targetNotes.filter(n => (n.start + n.duration) >= (state.loopA - 0.05) && n.start <= (state.loopB + 0.05));
+                    if (loopNotes.length > 0) targetNotes = loopNotes;
+                }
+
+                // 2) 한 손 단독 집중 모드(자동 반주 OFF)이면 해당 손 음표만 기준으로 더 크게 확대
+                if (state.practiceHand !== 'BOTH' && !state.autoAccompaniment) {
+                    const handNotes = targetNotes.filter(n => n.hand === state.practiceHand);
+                    if (handNotes.length > 0) targetNotes = handNotes;
+                }
+
                 let minMidi = 108;
                 let maxMidi = 21;
-                state.activeSong.notes.forEach(n => {
+                targetNotes.forEach(n => {
                     const k = KEY_MAP[n.note];
                     if (k) {
                         if (k.midi < minMidi) minMidi = k.midi;
@@ -2702,7 +2718,8 @@
                 const keys = getVisibleKeys();
                 const first = keys[0] ? keys[0].note : 'A0';
                 const last = keys[keys.length - 1] ? keys[keys.length - 1].note : 'C8';
-                label.textContent = `곡 음역 맞춤 (${first}~${last})`;
+                const prefix = state.measureLoopEnabled ? '반복 구간 확대' : '구간 자동 확대';
+                label.textContent = `${prefix} (${first}~${last})`;
             } else {
                 label.textContent = '풀 88건반 (A0~C8)';
             }
@@ -2815,10 +2832,14 @@
                 Object.values(keyElements).forEach(el => el.classList.remove('key-accompaniment'));
             }
             updateHandModeUI();
+            updateKeyRangeButtonUI();
+            renderPianoKeyboard();
+            resizeCanvas();
+            drawFallingNotes();
             showToast(
                 state.autoAccompaniment
                     ? '자동 반주 ON! 반대쪽 손 소리와 반투명 노트가 함께 나와요.'
-                    : '자동 반주 OFF! 선택한 손에만 완전히 집중해보세요.',
+                    : '자동 반주 OFF! 선택한 손 음역에 맞춰 건반을 확대했어요.',
                 state.autoAccompaniment ? '🎵' : '🎧'
             );
         });
@@ -3333,7 +3354,52 @@
                 state.loopB = null;
             }
             updateLoopBarUI();
+            updateKeyRangeButtonUI();
+            renderPianoKeyboard();
+            resizeCanvas();
+            drawFallingNotes();
         }
+
+        function shiftMeasureLoop(direction) {
+            const song = state.activeSong;
+            if (!song || !song.measures || song.measures.length === 0) return;
+            const startSel = document.getElementById('loop-start-measure');
+            const endSel = document.getElementById('loop-end-measure');
+            const total = song.measures.length;
+            const curS = parseInt(startSel.value, 10) || 1;
+            const curE = parseInt(endSel.value, 10) || curS;
+            const span = Math.max(1, curE - curS + 1);
+
+            let newS = curS + direction * span;
+            let newE = newS + span - 1;
+            if (newS < 1) {
+                newS = 1;
+                newE = Math.min(total, span);
+            } else if (newS > total) {
+                newS = Math.max(1, total - span + 1);
+                newE = total;
+            } else if (newE > total) {
+                newE = total;
+            }
+
+            startSel.value = String(newS);
+            endSel.value = String(newE);
+
+            // 화살표로 구간 이동 시 자동으로 반복 ON 및 건반 확대 갱신
+            if (!state.measureLoopEnabled) {
+                state.measureLoopEnabled = true;
+                const btn = document.getElementById('btn-measure-loop-toggle');
+                if (btn) {
+                    btn.textContent = 'ON';
+                    btn.className = 'tactile-btn ml-1 px-2 py-0.5 rounded-lg bg-amber-400 hover:bg-amber-500 text-amber-950 font-extrabold text-xs transition shadow-sm';
+                }
+            }
+            syncMeasureLoopBounds(true);
+            showToast(`${newS}마디 ~ ${newE}마디 구간으로 이동했어요!`, '🔁');
+        }
+
+        document.getElementById('btn-loop-prev').addEventListener('click', () => shiftMeasureLoop(-1));
+        document.getElementById('btn-loop-next').addEventListener('click', () => shiftMeasureLoop(1));
 
         document.getElementById('loop-start-measure').addEventListener('change', () => {
             syncMeasureLoopBounds(true);
