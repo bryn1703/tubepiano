@@ -361,192 +361,15 @@
         <div class="flex-1 overflow-y-auto p-4 sm:p-6">
             <div class="max-w-6xl mx-auto flex flex-col gap-6 pb-8">
 
-                <!-- 상단 카드: 실제 음원·MIDI 기반 새 악보 만들기 스튜디오 -->
-                <div class="bg-white rounded-3xl border-2 border-amber-200 shadow-lg shadow-amber-100/50 p-5 sm:p-6">
-                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-                        <div class="flex items-center gap-2.5">
-                            <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-rose-100 to-sky-100 text-rose-500 flex items-center justify-center text-xl">
-                                🎼
-                            </div>
-                            <div>
-                                <h2 class="font-display text-xl sm:text-2xl text-slate-800">실제 음원 · MIDI로 새 악보 만들기</h2>
-                                <p class="text-xs sm:text-sm text-slate-500">임의 랜덤 음표 없이 <strong>유튜브 AI 채보 / MIDI 파일 / MP3·WAV 오디오 분석</strong>으로 정확한 악보를 생성해요!</p>
-                            </div>
-                        </div>
-
-                        <!-- 난이도 선택 알약 버튼 (3개 탭 공통 적용) -->
-                        <div class="flex items-center gap-1.5 bg-slate-100 p-1.5 rounded-2xl">
-                            <span class="text-xs font-bold text-slate-500 px-2">난이도:</span>
-                            <button type="button" data-diff="쉬움" class="diff-btn active px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-emerald-400 text-white shadow-sm transition">쉬움</button>
-                            <button type="button" data-diff="보통" class="diff-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:bg-white transition">보통</button>
-                            <button type="button" data-diff="어려움" class="diff-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:bg-white transition">어려움</button>
-                        </div>
-                    </div>
-
-                    <!-- 입력 방식 3종 탭 (온라인·아이패드 우선 구성) -->
-                    <div class="flex flex-wrap items-center gap-2 mb-4 pb-3 border-b border-slate-100">
-                        <button type="button" data-import-tab="midi" class="import-tab-btn tactile-btn px-4 py-2 rounded-2xl text-xs sm:text-sm font-extrabold bg-emerald-500 text-white shadow-sm flex items-center gap-1.5">
-                            <span>🎹</span>
-                            <span>MIDI (.mid) · 악보 (.json)</span>
-                            <span class="text-[10px] px-1.5 py-0.5 rounded-full bg-white/25 text-white font-extrabold">추천</span>
-                        </button>
-                        <button type="button" data-import-tab="audio" class="import-tab-btn tactile-btn px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 flex items-center gap-1.5">
-                            <span>🎧</span>
-                            <span>MP3/WAV 직접 음정 분석</span>
-                        </button>
-                        <button type="button" data-import-tab="youtube" class="import-tab-btn tactile-btn px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 flex items-center gap-1.5">
-                            <span>🎬</span>
-                            <span>PC 유튜브 AI 채보</span>
-                        </button>
-                    </div>
-
-                    <!-- 탭 1 (기본): MIDI (.mid) · 악보 (.json) 불러오기 (서버 불필요 · 100% 정확) -->
-                    <div id="tab-panel-midi" class="space-y-3">
-                        <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
-                            <div class="md:col-span-5">
-                                <label for="midi-file-input" class="tactile-btn flex items-center justify-between gap-2 w-full h-12 bg-emerald-50 hover:bg-emerald-100 border-2 border-dashed border-emerald-300 rounded-2xl px-4 cursor-pointer transition">
-                                    <span id="midi-file-label" class="text-xs sm:text-sm font-bold text-emerald-800 truncate">🎹 MIDI(.mid) 또는 악보(.json) 선택</span>
-                                    <span class="text-xs font-extrabold px-2.5 py-1 rounded-xl bg-white text-emerald-700 border border-emerald-200 shrink-0">파일 찾기</span>
-                                </label>
-                                <input id="midi-file-input" type="file" accept=".mid,.midi,.json,audio/midi,audio/x-midi,application/json" class="hidden">
-                            </div>
-                            <div class="md:col-span-3 relative">
-                                <span class="text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 text-sm">🎵</span>
-                                <input id="midi-title-input" type="text" placeholder="곡 제목 (선택)"
-                                    class="w-full h-12 bg-slate-50 border-2 border-slate-200 focus:border-emerald-400 focus:bg-white rounded-2xl pl-10 pr-3 text-sm font-medium text-slate-800 focus:outline-none">
-                            </div>
-                            <div class="md:col-span-2 relative">
-                                <span class="text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 text-xs">🔗</span>
-                                <input id="midi-yt-input" type="text" placeholder="유튜브 연동 (선택)"
-                                    class="w-full h-12 bg-slate-50 border-2 border-slate-200 focus:border-emerald-400 focus:bg-white rounded-2xl pl-8 pr-3 text-xs font-medium text-slate-800 focus:outline-none">
-                            </div>
-                            <div class="md:col-span-2">
-                                <button id="btn-import-midi" type="button" class="tactile-btn w-full h-12 bg-gradient-to-r from-emerald-400 to-teal-500 hover:from-emerald-500 hover:to-teal-600 text-white font-extrabold rounded-2xl shadow-md shadow-emerald-200 text-sm">
-                                    ✨ 불러오기
-                                </button>
-                            </div>
-                        </div>
-                        <div class="flex flex-wrap items-center justify-between gap-2 bg-emerald-50/70 border border-emerald-200 rounded-2xl px-4 py-2.5 text-xs">
-                            <span class="text-emerald-900 font-medium">
-                                <strong>서버 없이 100% 정확한 악보:</strong> MIDI(.mid) 파일이나 PC에서 만든 악보(.json)를 올리면 왼손/오른손으로 바로 연습할 수 있어요.
-                            </span>
-                            <button id="btn-demo-midi" type="button" class="tactile-btn px-3 py-1.5 rounded-xl bg-white hover:bg-emerald-100 border border-emerald-300 text-emerald-700 font-extrabold text-xs shrink-0">
-                                🎹 샘플 MIDI 체험 (바흐 미뉴에트)
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- 탭 2: MP3/WAV 오디오 브라우저 직접 음정 분석 (서버 불필요) -->
-                    <div id="tab-panel-audio" class="hidden space-y-3">
-                        <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
-                            <div class="md:col-span-5">
-                                <label for="audio-file-input" class="tactile-btn flex items-center justify-between gap-2 w-full h-12 bg-sky-50 hover:bg-sky-100 border-2 border-dashed border-sky-300 rounded-2xl px-4 cursor-pointer transition">
-                                    <span id="audio-file-label" class="text-xs sm:text-sm font-bold text-sky-800 truncate">🎧 오디오(.mp3, .wav, .m4a) 선택</span>
-                                    <span class="text-xs font-extrabold px-2.5 py-1 rounded-xl bg-white text-sky-700 border border-sky-200 shrink-0">파일 찾기</span>
-                                </label>
-                                <input id="audio-file-input" type="file" accept="audio/*,.mp3,.wav,.m4a,.ogg" class="hidden">
-                            </div>
-                            <div class="md:col-span-3 relative">
-                                <span class="text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 text-sm">🎵</span>
-                                <input id="audio-title-input" type="text" placeholder="곡 제목 (선택)"
-                                    class="w-full h-12 bg-slate-50 border-2 border-slate-200 focus:border-sky-400 focus:bg-white rounded-2xl pl-10 pr-3 text-sm font-medium text-slate-800 focus:outline-none">
-                            </div>
-                            <div class="md:col-span-2 relative">
-                                <span class="text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 text-xs">🔗</span>
-                                <input id="audio-yt-input" type="text" placeholder="유튜브 연동 (선택)"
-                                    class="w-full h-12 bg-slate-50 border-2 border-slate-200 focus:border-sky-400 focus:bg-white rounded-2xl pl-8 pr-3 text-xs font-medium text-slate-800 focus:outline-none">
-                            </div>
-                            <div class="md:col-span-2">
-                                <button id="btn-import-audio" type="button" class="tactile-btn w-full h-12 bg-gradient-to-r from-sky-400 to-blue-500 hover:from-sky-500 hover:to-blue-600 text-white font-extrabold rounded-2xl shadow-md shadow-sky-200 text-sm">
-                                    🔍 음정 분석
-                                </button>
-                            </div>
-                        </div>
-                        <div class="flex flex-wrap items-center justify-between gap-2 bg-sky-50/70 border border-sky-200 rounded-2xl px-4 py-2.5 text-xs">
-                            <span class="text-sky-900 font-medium">
-                                <strong>실제 FFT 다성음 분석:</strong> 업로드한 피아노 음원의 주파수·배음을 분석해 왼손/오른손 음표를 직접 추출합니다.
-                            </span>
-                            <button id="btn-demo-audio" type="button" class="tactile-btn px-3 py-1.5 rounded-xl bg-white hover:bg-sky-100 border border-sky-300 text-sky-700 font-extrabold text-xs shrink-0">
-                                🎵 실제 파형 분석 체험하기
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- 탭 3: PC 유튜브 AI 채보 (가끔 새 곡 추가용 PC 도구 연동) -->
-                    <div id="tab-panel-youtube" class="hidden space-y-3">
-                        <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-2xl px-3.5 py-2 text-xs">
-                            <div class="flex items-center gap-2">
-                                <span id="ai-server-dot" class="w-2.5 h-2.5 rounded-full bg-slate-300 inline-block"></span>
-                                <span id="ai-server-status" class="font-bold text-slate-700">PC 채보 서버 (선택 사항)</span>
-                            </div>
-                            <div class="flex items-center gap-1.5">
-                                <input id="ai-server-url" type="text" value="http://localhost:8000"
-                                    class="w-44 sm:w-52 bg-white border border-slate-200 rounded-xl px-2.5 py-1 text-xs font-mono text-slate-700 focus:outline-none focus:border-sky-400"
-                                    title="로컬/네트워크 AI 채보 서버 주소">
-                                <button id="btn-check-server" type="button" class="tactile-btn px-2.5 py-1 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 font-bold text-slate-700">연결 확인</button>
-                            </div>
-                        </div>
-
-                        <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
-                            <div class="md:col-span-6 relative">
-                                <span class="text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 text-sm">🔗</span>
-                                <input id="yt-url-input" type="text" placeholder="유튜브 URL을 붙여넣으세요 (예: https://youtu.be/...)"
-                                    class="w-full h-12 bg-slate-50 border-2 border-slate-200 focus:border-rose-400 focus:bg-white rounded-2xl pl-11 pr-4 py-3 text-sm sm:text-base font-medium text-slate-800 placeholder-slate-400 focus:outline-none transition">
-                            </div>
-                            <div class="md:col-span-4 relative">
-                                <span class="text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 text-sm">🎵</span>
-                                <input id="yt-title-input" type="text" placeholder="곡 제목 (비워두면 영상 제목 자동 사용)"
-                                    class="w-full h-12 bg-slate-50 border-2 border-slate-200 focus:border-rose-400 focus:bg-white rounded-2xl pl-11 pr-4 py-3 text-sm sm:text-base font-medium text-slate-800 placeholder-slate-400 focus:outline-none transition">
-                            </div>
-                            <div class="md:col-span-2">
-                                <button id="btn-create-yt-song" type="button" class="tactile-btn w-full h-full min-h-[48px] bg-gradient-to-r from-rose-500 to-pink-500 hover:from-rose-600 hover:to-pink-600 text-white font-extrabold rounded-2xl shadow-md shadow-rose-200 flex items-center justify-center gap-1.5 text-sm sm:text-base">
-                                    <span>🎬</span>
-                                    <span>AI 채보</span>
-                                </button>
-                            </div>
-                        </div>
-
-                        <!-- PC 원클릭 채보 안내 카드 -->
-                        <div id="yt-server-guide" class="bg-amber-50/90 border-2 border-amber-200 rounded-2xl p-4 text-xs sm:text-sm space-y-2">
-                            <div class="font-extrabold text-amber-900 flex items-center gap-1.5">
-                                <span>💡</span>
-                                <span>새 곡을 추가할 때 PC에서 한 번만 채보해 서재에 올려두세요!</span>
-                            </div>
-                            <p class="text-amber-800/90 leading-relaxed">
-                                PC에서 아래 한 줄로 유튜브 곡을 채보해 <code class="bg-amber-100 px-1 rounded font-mono">songs.json</code>에 저장한 뒤 GitHub에 올리면, 아이패드에서 새로고침만으로 자동 추가됩니다:
-                            </p>
-                            <div class="bg-slate-800 text-emerald-300 font-mono text-xs px-3.5 py-2.5 rounded-xl overflow-x-auto select-all">
-                                python3 add_youtube_song.py "유튜브_URL" --difficulty 보통
-                            </div>
-                            <div class="flex flex-wrap items-center gap-2 pt-1">
-                                <span class="text-xs font-bold text-slate-500">또는 PC 서버 없이 바로 만들기:</span>
-                                <button type="button" id="btn-jump-tab-midi" class="tactile-btn px-3 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-xs">🎹 MIDI · JSON 불러오기</button>
-                                <button type="button" id="btn-jump-tab-audio" class="tactile-btn px-3 py-1.5 rounded-xl bg-sky-500 hover:bg-sky-600 text-white font-bold text-xs">🎧 MP3/WAV 직접 분석</button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- 공통 분석 진행 상태 바 -->
-                    <div id="import-progress-box" class="hidden mt-4 bg-sky-50 border-2 border-sky-200 rounded-2xl p-3.5">
-                        <div class="flex items-center justify-between text-xs font-extrabold text-sky-900 mb-1.5">
-                            <span id="import-progress-text">음원 분석 준비 중...</span>
-                            <span id="import-progress-pct" class="font-mono">0%</span>
-                        </div>
-                        <div class="w-full h-2.5 bg-white rounded-full overflow-hidden border border-sky-200">
-                            <div id="import-progress-bar" class="h-full bg-gradient-to-r from-sky-400 via-cyan-400 to-emerald-400 transition-all duration-200" style="width: 0%;"></div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 하단 섹션: 내 악보 서재 -->
+                <!-- 내 악보 서재 -->
                 <div>
                     <div class="flex items-center justify-between mb-4 px-1">
                         <div class="flex items-center gap-2.5">
                             <span class="text-2xl">📚</span>
                             <h2 class="font-display text-2xl text-slate-800">내 악보 서재</h2>
-                            <span id="library-count-badge" class="bg-emerald-100 text-emerald-700 font-extrabold text-xs px-2.5 py-1 rounded-full">5곡</span>
+                            <span id="library-count-badge" class="bg-emerald-100 text-emerald-700 font-extrabold text-xs px-2.5 py-1 rounded-full">0곡</span>
                         </div>
-                        <p class="text-xs sm:text-sm text-slate-500 font-medium hidden sm:block">한 번 만든 악보는 자동으로 서재에 보관됩니다</p>
+                        <p class="text-xs sm:text-sm text-slate-500 font-medium hidden sm:block">악보 카드를 누르면 바로 연습 화면으로 이동합니다</p>
                     </div>
 
                     <div id="song-library-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
@@ -590,13 +413,12 @@
                     <span id="play-text">재생</span>
                 </button>
 
-                <!-- 배속 및 역재생 버튼 그룹 -->
+                <!-- 배속 버튼 그룹 (정방향 속도만 제공) -->
                 <div class="flex items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200">
-                    <button data-speed="-1" class="speed-btn speed-btn-reverse px-2 py-1 rounded-lg text-xs font-bold text-rose-600 hover:bg-rose-50 transition" title="1배속 역재생">-1.0x</button>
-                    <button data-speed="-0.5" class="speed-btn speed-btn-reverse px-2 py-1 rounded-lg text-xs font-bold text-rose-600 hover:bg-rose-50 transition" title="느린 역재생">-0.5x</button>
-                    <div class="w-[1px] h-4 bg-slate-300 mx-0.5"></div>
                     <button data-speed="0.5" class="speed-btn px-2 py-1 rounded-lg text-xs font-bold text-slate-600 hover:bg-white transition">0.5x</button>
+                    <button data-speed="0.75" class="speed-btn px-2 py-1 rounded-lg text-xs font-bold text-slate-600 hover:bg-white transition">0.75x</button>
                     <button data-speed="1" class="speed-btn active px-2.5 py-1 rounded-lg text-xs font-bold text-slate-600 hover:bg-white transition">1.0x</button>
+                    <button data-speed="1.5" class="speed-btn px-2 py-1 rounded-lg text-xs font-bold text-slate-600 hover:bg-white transition">1.5x</button>
                     <button data-speed="2" class="speed-btn px-2 py-1 rounded-lg text-xs font-bold text-slate-600 hover:bg-white transition">2.0x</button>
                 </div>
 
@@ -669,11 +491,17 @@
                 <div id="timeline-handle" class="absolute top-0 bottom-0 w-1.5 bg-sky-600 rounded-full shadow pointer-events-none z-20" style="left: 0%;"></div>
             </div>
 
-            <!-- A-B 구간 반복 & 건반 크기 전환 버튼 -->
-            <div class="flex items-center gap-1.5 shrink-0">
-                <button id="btn-loop-a" class="tactile-btn px-2.5 py-1 rounded-lg bg-white border border-amber-300 hover:bg-amber-50 text-amber-700 font-bold text-xs">A 시작점</button>
-                <button id="btn-loop-b" class="tactile-btn px-2.5 py-1 rounded-lg bg-white border border-amber-300 hover:bg-amber-50 text-amber-700 font-bold text-xs">B 끝점</button>
-                <button id="btn-loop-clear" class="hidden tactile-btn px-2 py-1 rounded-lg bg-rose-50 border border-rose-200 text-rose-600 font-bold text-xs">반복 해제</button>
+            <!-- 마디별 구간 반복 & 건반 크기 전환 버튼 -->
+            <div class="flex items-center gap-1.5 shrink-0 flex-wrap">
+                <div class="flex items-center gap-1 bg-white border border-amber-300 rounded-xl px-2 py-1 text-xs font-bold text-amber-800">
+                    <span title="마디 구간 반복">🔁</span>
+                    <select id="loop-start-measure" class="bg-amber-50 border border-amber-200 rounded-lg px-1.5 py-0.5 text-xs font-extrabold text-amber-900 focus:outline-none cursor-pointer" title="반복 시작 마디"></select>
+                    <span class="text-amber-500">~</span>
+                    <select id="loop-end-measure" class="bg-amber-50 border border-amber-200 rounded-lg px-1.5 py-0.5 text-xs font-extrabold text-amber-900 focus:outline-none cursor-pointer" title="반복 끝 마디"></select>
+                    <button id="btn-measure-loop-toggle" type="button" class="tactile-btn ml-1 px-2 py-0.5 rounded-lg bg-slate-100 hover:bg-amber-100 text-slate-600 font-extrabold text-xs transition">
+                        OFF
+                    </button>
+                </div>
 
                 <div class="w-[1px] h-5 bg-slate-300 mx-0.5"></div>
 
@@ -702,7 +530,6 @@
                         <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-emerald-400 inline-block"></span>오른손</span>
                         <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-sky-400 inline-block"></span>왼손</span>
                     </span>
-                    <span id="reverse-badge" class="hidden text-rose-500 animate-pulse"><span class="mr-1">⏪</span>역재생 중</span>
                 </div>
 
                 <!-- 실시간 마이크 인식 HUD (마이크 따라치기 ON 시 표시) -->
@@ -1289,7 +1116,7 @@
                         }
                     }
                 ],
-                songs: createDefaultSongs()
+                songs: []
             };
         }
 
@@ -1646,10 +1473,9 @@
             appData.songs.forEach((song) => {
                 const st = colorStyles[song.color] || colorStyles.sky;
                 const card = document.createElement('div');
-                card.className = `book-card rounded-3xl bg-white border-2 ${st.border} shadow-md overflow-hidden flex`;
+                card.className = `book-card cursor-pointer rounded-3xl bg-white border-2 ${st.border} shadow-md hover:shadow-xl hover:-translate-y-0.5 transition overflow-hidden flex`;
 
                 const sourceBadgeHtml = (() => {
-                    if (!song.isCustom) return '';
                     if (song.source === 'midi') {
                         return `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">🎹 MIDI</span>`;
                     }
@@ -1659,13 +1485,17 @@
                     if (song.source === 'youtube-ai') {
                         return `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-rose-100 text-rose-600">🎬 AI 채보</span>`;
                     }
-                    return `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-amber-100 text-amber-700">내 악보</span>`;
+                    return '';
                 })();
+
+                const dateBadgeHtml = song.addedDate
+                    ? `<span class="px-2 py-0.5 rounded-full bg-sky-50 text-sky-700 border border-sky-200 font-mono text-[11px]">📅 ${escapeHtml(song.addedDate)}</span>`
+                    : '';
 
                 card.innerHTML = `
                     <!-- 책 등(Spine) 장식 -->
                     <div class="w-4 ${st.spine} shrink-0"></div>
-                    <div class="flex-1 p-4 flex flex-col justify-between gap-3">
+                    <div class="flex-1 p-4 flex flex-col justify-between gap-2.5">
                         <div>
                             <div class="flex items-start justify-between gap-2 mb-2">
                                 <div class="w-11 h-11 rounded-2xl ${st.bg} flex items-center justify-center text-2xl border ${st.border}">
@@ -1673,59 +1503,21 @@
                                 </div>
                                 <div class="flex items-center gap-1">
                                     ${sourceBadgeHtml}
-                                    <button data-export-song="${song.id}" class="w-7 h-7 rounded-full hover:bg-sky-100 text-slate-400 hover:text-sky-600 flex items-center justify-center text-xs transition" title="악보 파일(.json)로 저장">
-                                        <span>💾</span>
-                                    </button>
-                                    <button data-del-song="${song.id}" class="w-7 h-7 rounded-full hover:bg-rose-100 text-slate-400 hover:text-rose-500 flex items-center justify-center text-xs transition" title="악보 삭제">
-                                        <span>🗑️</span>
-                                    </button>
                                 </div>
                             </div>
-                            <h3 class="font-extrabold text-base sm:text-lg text-slate-800 line-clamp-1 mb-1.5">${escapeHtml(song.title)}</h3>
+                            <h3 class="font-extrabold text-base sm:text-lg text-slate-800 line-clamp-2 mb-2">${escapeHtml(song.title)}</h3>
                             <div class="flex items-center gap-1.5 flex-wrap text-xs font-bold">
                                 <span class="px-2.5 py-0.5 rounded-full ${diffBadge[song.difficulty] || diffBadge['보통']}">${song.difficulty}</span>
                                 <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600">${song.measures.length}마디</span>
                                 ${song.bpm ? `<span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-500 font-mono text-[11px]">${song.bpm} BPM</span>` : ''}
+                                ${dateBadgeHtml}
                             </div>
                         </div>
-
-                        <button data-play-song="${song.id}" class="tactile-btn w-full py-2.5 rounded-2xl bg-gradient-to-r from-sky-400 to-blue-500 hover:from-sky-500 hover:to-blue-600 text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow-sm">
-                            <span>▶</span>
-                            <span>연습하기</span>
-                        </button>
                     </div>
                 `;
 
-                card.querySelector('[data-play-song]').addEventListener('click', () => {
+                card.addEventListener('click', () => {
                     startPracticeSong(song);
-                });
-
-                card.querySelector('[data-export-song]').addEventListener('click', () => {
-                    const blob = new Blob([JSON.stringify(song, null, 2)], { type: 'application/json' });
-                    const url = URL.createObjectURL(blob);
-                    const a = document.createElement('a');
-                    a.href = url;
-                    a.download = `${(song.title || 'tubepiano_song').replace(/[\\/:*?"<>|]/g, '_')}.json`;
-                    document.body.appendChild(a);
-                    a.click();
-                    document.body.removeChild(a);
-                    setTimeout(() => URL.revokeObjectURL(url), 1000);
-                    showToast(`'${song.title}.json' 악보 파일을 저장했어요!`, '💾');
-                });
-
-                card.querySelector('[data-del-song]').addEventListener('click', () => {
-                    openConfirmModal(
-                        `'${song.title}' 악보를 삭제할까요?`,
-                        '서재에서 이 악보가 제거됩니다.',
-                        () => {
-                            if (!Array.isArray(appData.deletedSongIds)) appData.deletedSongIds = [];
-                            if (!appData.deletedSongIds.includes(song.id)) appData.deletedSongIds.push(song.id);
-                            appData.songs = appData.songs.filter(s => s.id !== song.id);
-                            saveAppData();
-                            renderSongLibrary();
-                            showToast('악보가 서재에서 삭제되었습니다.', '🗑️');
-                        }
-                    );
                 });
 
                 grid.appendChild(card);
@@ -1797,8 +1589,8 @@
         document.querySelectorAll('.import-tab-btn').forEach(btn => {
             btn.addEventListener('click', () => switchImportTab(btn.dataset.importTab));
         });
-        document.getElementById('btn-jump-tab-midi').addEventListener('click', () => switchImportTab('midi'));
-        document.getElementById('btn-jump-tab-audio').addEventListener('click', () => switchImportTab('audio'));
+        document.getElementById('btn-jump-tab-midi')?.addEventListener('click', () => switchImportTab('midi'));
+        document.getElementById('btn-jump-tab-audio')?.addEventListener('click', () => switchImportTab('audio'));
 
         function setImportProgress(visible, text = '', pct = 0) {
             const box = document.getElementById('import-progress-box');
@@ -2038,9 +1830,9 @@
             }
         }
 
-        document.getElementById('btn-check-server').addEventListener('click', () => checkAiServerHealth(false));
+        document.getElementById('btn-check-server')?.addEventListener('click', () => checkAiServerHealth(false));
 
-        document.getElementById('btn-create-yt-song').addEventListener('click', async () => {
+        document.getElementById('btn-create-yt-song')?.addEventListener('click', async () => {
             const urlInput = document.getElementById('yt-url-input');
             const titleInput = document.getElementById('yt-title-input');
             const url = urlInput.value.trim();
@@ -2375,6 +2167,7 @@
                 title: (fallbackTitle || raw.title || '불러온 악보').trim(),
                 difficulty: raw.difficulty || state.selectedDifficulty || '보통',
                 bpm: Number(raw.bpm) || 100,
+                addedDate: raw.addedDate || '',
                 color: raw.color || 'emerald',
                 icon: raw.icon || '🎼',
                 isCustom: true,
@@ -2388,41 +2181,35 @@
             };
         }
 
-        // GitHub Pages / 서버의 외부 songs.json 카탈로그 자동 동기화 (PC에서 채보 후 푸시한 새 곡 자동 반영!)
+        // GitHub Pages / 서버의 외부 songs.json 카탈로그 완전 동기화 (노트북에서 관리하는 songs.json 기준으로 서재 통일)
         async function loadRemoteCatalogSongs() {
             try {
                 const res = await fetch('./songs.json', { cache: 'no-store' });
                 if (!res.ok) return;
                 const data = await res.json();
                 const list = Array.isArray(data) ? data : (Array.isArray(data && data.songs) ? data.songs : []);
-                if (list.length === 0) return;
+                const prevOffsets = new Map((appData.songs || []).map(s => [s.id, Number(s.videoOffset || 0)]));
 
-                const existingIds = new Set(appData.songs.map(s => s.id));
-                const deletedIds = new Set(Array.isArray(appData.deletedSongIds) ? appData.deletedSongIds : []);
-                let addedCount = 0;
-
-                // 최신 순서를 유지하기 위해 역순으로 앞쪽에 삽입
-                for (let i = list.length - 1; i >= 0; i--) {
-                    const item = list[i];
+                const synced = [];
+                for (const item of list) {
                     if (!isValidSongObject(item)) continue;
-                    if (existingIds.has(item.id) || deletedIds.has(item.id)) continue;
-                    appData.songs.unshift(normalizeImportedJsonSong(item, '', ''));
-                    existingIds.add(item.id);
-                    addedCount++;
+                    const norm = normalizeImportedJsonSong(item, '', '');
+                    if (prevOffsets.has(norm.id)) {
+                        norm.videoOffset = prevOffsets.get(norm.id);
+                    }
+                    synced.push(norm);
                 }
 
-                if (addedCount > 0) {
-                    saveAppData();
-                    if (state.step === 2) renderSongLibrary();
-                    showToast(`📚 새 악보 ${addedCount}곡이 서재에 자동 추가되었어요!`, '✨');
-                }
+                appData.songs = synced;
+                saveAppData();
+                if (state.step === 2) renderSongLibrary();
             } catch (_) {
                 // 로컬 file:// 환경이나 songs.json 미존재 시 조용히 무시
             }
         }
 
         const midiFileInput = document.getElementById('midi-file-input');
-        midiFileInput.addEventListener('change', () => {
+        midiFileInput?.addEventListener('change', () => {
             const file = midiFileInput.files && midiFileInput.files[0];
             document.getElementById('midi-file-label').textContent = file ? `🎹 ${file.name}` : '🎹 MIDI(.mid) 또는 악보(.json) 선택';
             if (file && !document.getElementById('midi-title-input').value.trim()) {
@@ -2430,7 +2217,7 @@
             }
         });
 
-        document.getElementById('btn-import-midi').addEventListener('click', async () => {
+        document.getElementById('btn-import-midi')?.addEventListener('click', async () => {
             const file = midiFileInput.files && midiFileInput.files[0];
             if (!file) {
                 showToast('먼저 MIDI(.mid) 또는 악보(.json) 파일을 선택해 주세요!', '🎹');
@@ -2495,7 +2282,7 @@
             }
         });
 
-        document.getElementById('btn-demo-midi').addEventListener('click', () => {
+        document.getElementById('btn-demo-midi')?.addEventListener('click', () => {
             try {
                 const bytes = createDemoBachMinuetMidiBytes();
                 const song = parseMidiBytesToSong(bytes, {
@@ -2759,7 +2546,7 @@
         }
 
         const audioFileInput = document.getElementById('audio-file-input');
-        audioFileInput.addEventListener('change', () => {
+        audioFileInput?.addEventListener('change', () => {
             const file = audioFileInput.files && audioFileInput.files[0];
             document.getElementById('audio-file-label').textContent = file ? `🎧 ${file.name}` : '🎧 오디오(.mp3, .wav, .m4a) 선택';
             if (file && !document.getElementById('audio-title-input').value.trim()) {
@@ -2767,7 +2554,7 @@
             }
         });
 
-        document.getElementById('btn-import-audio').addEventListener('click', async () => {
+        document.getElementById('btn-import-audio')?.addEventListener('click', async () => {
             const file = audioFileInput.files && audioFileInput.files[0];
             if (!file) {
                 showToast('먼저 오디오(.mp3, .wav, .m4a) 파일을 선택해 주세요!', '🎧');
@@ -2809,7 +2596,7 @@
             }
         });
 
-        document.getElementById('btn-demo-audio').addEventListener('click', async () => {
+        document.getElementById('btn-demo-audio')?.addEventListener('click', async () => {
             try {
                 setImportProgress(true, '실제 양손 피아노 오디오 파형 생성 중...', 10);
                 const { pcm, sr } = createDemoPianoWaveformPcm();
@@ -2873,14 +2660,13 @@
             state.currentTime = 0;
             state.loopA = null;
             state.loopB = null;
+            state.measureLoopEnabled = false;
             state.waitingForNotes.clear();
             state.pendingAccompaniment = [];
             state.triggeredNoteIds.clear();
 
             document.getElementById('practice-song-title').textContent = song.title;
-            document.getElementById('btn-loop-a').textContent = 'A 시작점';
-            document.getElementById('btn-loop-b').textContent = 'B 끝점';
-            document.getElementById('btn-loop-clear').classList.add('hidden');
+            populateMeasureLoopControls(song);
             document.getElementById('loop-region-bar').classList.add('hidden');
 
             // 현재 선택된 손 모드에 맞춰 건반 범위 자동 맞춤
@@ -3469,52 +3255,111 @@
         });
         timelineContainer.addEventListener('pointerup', () => { state.isDraggingTimeline = false; });
 
-        // A-B 구간 반복
+        // 마디별 구간 반복
+        function populateMeasureLoopControls(song) {
+            const startSel = document.getElementById('loop-start-measure');
+            const endSel = document.getElementById('loop-end-measure');
+            const toggleBtn = document.getElementById('btn-measure-loop-toggle');
+            if (!startSel || !endSel || !song || !song.measures) return;
+
+            startSel.innerHTML = '';
+            endSel.innerHTML = '';
+            song.measures.forEach((m) => {
+                const opt1 = document.createElement('option');
+                opt1.value = String(m.number);
+                opt1.textContent = `${m.number}마디`;
+                startSel.appendChild(opt1);
+
+                const opt2 = document.createElement('option');
+                opt2.value = String(m.number);
+                opt2.textContent = `${m.number}마디`;
+                endSel.appendChild(opt2);
+            });
+
+            startSel.value = '1';
+            endSel.value = String(Math.min(4, song.measures.length));
+            state.measureLoopEnabled = false;
+            state.loopA = null;
+            state.loopB = null;
+            if (toggleBtn) {
+                toggleBtn.textContent = 'OFF';
+                toggleBtn.className = 'tactile-btn ml-1 px-2 py-0.5 rounded-lg bg-slate-100 hover:bg-amber-100 text-slate-600 font-extrabold text-xs transition';
+            }
+            updateLoopBarUI();
+        }
+
         function updateLoopBarUI() {
             const song = state.activeSong;
             const bar = document.getElementById('loop-region-bar');
-            const btnClear = document.getElementById('btn-loop-clear');
-            if (song && state.loopA !== null && state.loopB !== null && state.loopB > state.loopA) {
+            if (song && state.measureLoopEnabled && state.loopA !== null && state.loopB !== null && state.loopB > state.loopA) {
                 bar.style.left = `${(state.loopA / song.totalDuration) * 100}%`;
                 bar.style.width = `${((state.loopB - state.loopA) / song.totalDuration) * 100}%`;
                 bar.classList.remove('hidden');
-                btnClear.classList.remove('hidden');
             } else {
                 bar.classList.add('hidden');
-                if (state.loopA === null && state.loopB === null) btnClear.classList.add('hidden');
             }
         }
 
-        document.getElementById('btn-loop-a').addEventListener('click', () => {
-            state.loopA = state.currentTime;
-            document.getElementById('btn-loop-a').textContent = `A: ${state.loopA.toFixed(1)}초`;
-            document.getElementById('btn-loop-clear').classList.remove('hidden');
+        function syncMeasureLoopBounds(jumpIfOutside = false) {
+            const song = state.activeSong;
+            if (!song || !song.measures || song.measures.length === 0) return;
+            const startSel = document.getElementById('loop-start-measure');
+            const endSel = document.getElementById('loop-end-measure');
+            let sNum = parseInt(startSel.value, 10) || 1;
+            let eNum = parseInt(endSel.value, 10) || sNum;
+            if (eNum < sNum) {
+                eNum = sNum;
+                endSel.value = String(eNum);
+            }
+            if (state.measureLoopEnabled) {
+                const startM = song.measures.find(m => m.number === sNum) || song.measures[0];
+                const endM = song.measures.find(m => m.number === eNum) || song.measures[song.measures.length - 1];
+                state.loopA = startM.start;
+                state.loopB = endM.end;
+                if (jumpIfOutside && (state.currentTime < state.loopA || state.currentTime >= state.loopB)) {
+                    seekTo(state.loopA);
+                }
+            } else {
+                state.loopA = null;
+                state.loopB = null;
+            }
             updateLoopBarUI();
-            showToast('반복 시작점(A)을 설정했어요!', '🔁');
+        }
+
+        document.getElementById('loop-start-measure').addEventListener('change', () => {
+            syncMeasureLoopBounds(true);
+            if (state.measureLoopEnabled) {
+                const sNum = document.getElementById('loop-start-measure').value;
+                const eNum = document.getElementById('loop-end-measure').value;
+                showToast(`${sNum}~${eNum}마디 반복 구간으로 변경했어요!`, '🔁');
+            }
         });
 
-        document.getElementById('btn-loop-b').addEventListener('click', () => {
-            if (state.loopA === null) {
-                state.loopA = Math.max(0, state.currentTime - 3.5);
-                document.getElementById('btn-loop-a').textContent = `A: ${state.loopA.toFixed(1)}초`;
+        document.getElementById('loop-end-measure').addEventListener('change', () => {
+            syncMeasureLoopBounds(true);
+            if (state.measureLoopEnabled) {
+                const sNum = document.getElementById('loop-start-measure').value;
+                const eNum = document.getElementById('loop-end-measure').value;
+                showToast(`${sNum}~${eNum}마디 반복 구간으로 변경했어요!`, '🔁');
             }
-            if (state.currentTime <= state.loopA) {
-                showToast('끝점(B)은 시작점(A)보다 뒤쪽이어야 해요.', '⚠️');
-                return;
-            }
-            state.loopB = state.currentTime;
-            document.getElementById('btn-loop-b').textContent = `B: ${state.loopB.toFixed(1)}초`;
-            updateLoopBarUI();
-            showToast('A-B 구간 반복 연습이 켜졌어요!', '🔁');
         });
 
-        document.getElementById('btn-loop-clear').addEventListener('click', () => {
-            state.loopA = null;
-            state.loopB = null;
-            document.getElementById('btn-loop-a').textContent = 'A 시작점';
-            document.getElementById('btn-loop-b').textContent = 'B 끝점';
-            updateLoopBarUI();
-            showToast('구간 반복을 해제했어요.', '✨');
+        document.getElementById('btn-measure-loop-toggle').addEventListener('click', () => {
+            state.measureLoopEnabled = !state.measureLoopEnabled;
+            const btn = document.getElementById('btn-measure-loop-toggle');
+            if (state.measureLoopEnabled) {
+                btn.textContent = 'ON';
+                btn.className = 'tactile-btn ml-1 px-2 py-0.5 rounded-lg bg-amber-400 hover:bg-amber-500 text-amber-950 font-extrabold text-xs transition shadow-sm';
+                syncMeasureLoopBounds(true);
+                const sNum = document.getElementById('loop-start-measure').value;
+                const eNum = document.getElementById('loop-end-measure').value;
+                showToast(`${sNum}마디 ~ ${eNum}마디 반복 연습 ON!`, '🔁');
+            } else {
+                btn.textContent = 'OFF';
+                btn.className = 'tactile-btn ml-1 px-2 py-0.5 rounded-lg bg-slate-100 hover:bg-amber-100 text-slate-600 font-extrabold text-xs transition';
+                syncMeasureLoopBounds(false);
+                showToast('마디 반복 연습을 해제했어요.', '✨');
+            }
         });
 
         // 재생, 일시정지, 배속, 따라치기 버튼
@@ -3523,15 +3368,17 @@
             if (state.isPlaying) {
                 pausePlayback();
             } else {
-                if (state.playbackSpeed > 0 && state.currentTime >= state.activeSong.totalDuration - 0.1) {
+                if (state.measureLoopEnabled && state.loopA !== null && state.loopB !== null) {
+                    if (state.currentTime < state.loopA || state.currentTime >= state.loopB - 0.05) {
+                        seekTo(state.loopA);
+                    }
+                } else if (state.currentTime >= state.activeSong.totalDuration - 0.1) {
                     seekTo(0);
-                } else if (state.playbackSpeed < 0 && state.currentTime <= 0.1) {
-                    seekTo(state.activeSong.totalDuration - 0.5);
                 }
                 state.isPlaying = true;
                 state.lastFrameTime = performance.now();
                 document.getElementById('play-icon').textContent = '⏸';
-                document.getElementById('play-text').textContent = state.playbackSpeed < 0 ? '역재생 중' : '일시정지';
+                document.getElementById('play-text').textContent = '일시정지';
             }
         }
 
@@ -3543,7 +3390,13 @@
         }
 
         document.getElementById('btn-play-pause').addEventListener('click', togglePlayPause);
-        document.getElementById('btn-restart').addEventListener('click', () => seekTo(0));
+        document.getElementById('btn-restart').addEventListener('click', () => {
+            if (state.measureLoopEnabled && state.loopA !== null) {
+                seekTo(state.loopA);
+            } else {
+                seekTo(0);
+            }
+        });
 
         document.querySelectorAll('.speed-btn').forEach(btn => {
             btn.addEventListener('click', () => {
@@ -3551,26 +3404,7 @@
                 state.playbackSpeed = spd;
                 document.querySelectorAll('.speed-btn').forEach(b => b.classList.remove('active'));
                 btn.classList.add('active');
-
-                const revBadge = document.getElementById('reverse-badge');
-                if (spd < 0) {
-                    revBadge.classList.remove('hidden');
-                    state.waitingForNotes.clear();
-                    state.pendingAccompaniment = [];
-                    clearKeyHighlights();
-                    updateWaitBanner();
-                    if (state.currentTime < 1.5 && state.activeSong) {
-                        seekTo(Math.min(state.activeSong.totalDuration - 1.5, 8));
-                    }
-                    showToast(`${spd}배속 역재생 모드! 거꾸로 되감으며 확인해보세요.`, '⏪');
-                } else {
-                    revBadge.classList.add('hidden');
-                    showToast(`재생 속도가 ${spd}배속으로 변경되었어요.`, '⚡');
-                }
-
-                if (state.isPlaying) {
-                    document.getElementById('play-text').textContent = spd < 0 ? '역재생 중' : '일시정지';
-                }
+                showToast(`재생 속도가 ${spd}배속으로 변경되었어요.`, '⚡');
             });
         });
 
@@ -3705,24 +3539,12 @@
         }
 
         function initThemeParticles() {
+            // 깔끔한 악보 가독성을 위해 배경 구름/파티클 제거
             state.particles = [];
-            const wrapper = document.getElementById('canvas-wrapper');
-            const w = wrapper.clientWidth || 900;
-            const h = wrapper.clientHeight || 300;
-            for (let i = 0; i < 24; i++) {
-                state.particles.push({
-                    x: Math.random() * w,
-                    y: Math.random() * h,
-                    size: 6 + Math.random() * 14,
-                    speedX: (Math.random() - 0.5) * 0.6,
-                    speedY: 0.3 + Math.random() * 0.7,
-                    alpha: 0.35 + Math.random() * 0.5,
-                    angle: Math.random() * Math.PI * 2
-                });
-            }
         }
 
         function drawThemeBackground(w, h) {
+            ctx.clearRect(0, 0, w, h);
             const theme = getActiveTheme();
             const grad = ctx.createLinearGradient(0, 0, 0, h);
             grad.addColorStop(0, theme.canvasTop);
@@ -3730,63 +3552,6 @@
             grad.addColorStop(1, theme.canvasBottom);
             ctx.fillStyle = grad;
             ctx.fillRect(0, 0, w, h);
-
-            // 테마별 파티클 그리기
-            state.particles.forEach(p => {
-                p.angle += 0.02;
-                if (theme.particleType === 'cloud') {
-                    p.x += 0.25;
-                    if (p.x > w + 60) p.x = -60;
-                    ctx.fillStyle = `rgba(255, 255, 255, ${p.alpha * 0.85})`;
-                    ctx.beginPath();
-                    ctx.arc(p.x, p.y, p.size * 1.4, 0, Math.PI * 2);
-                    ctx.arc(p.x + p.size * 1.1, p.y - 4, p.size * 1.1, 0, Math.PI * 2);
-                    ctx.arc(p.x - p.size * 1.1, p.y + 2, p.size, 0, Math.PI * 2);
-                    ctx.fill();
-                } else if (theme.particleType === 'petal') {
-                    p.x += Math.sin(p.angle) * 0.6 + 0.3;
-                    p.y += p.speedY * 0.9;
-                    if (p.y > h + 20) { p.y = -20; p.x = Math.random() * w; }
-                    ctx.save();
-                    ctx.translate(p.x, p.y);
-                    ctx.rotate(p.angle);
-                    ctx.fillStyle = `rgba(244, 114, 182, ${p.alpha * 0.7})`;
-                    ctx.beginPath();
-                    ctx.ellipse(0, 0, p.size * 0.55, p.size * 0.28, 0, 0, Math.PI * 2);
-                    ctx.fill();
-                    ctx.restore();
-                } else if (theme.particleType === 'bubble') {
-                    p.y -= p.speedY * 0.8;
-                    p.x += Math.sin(p.angle) * 0.4;
-                    if (p.y < -20) { p.y = h + 20; p.x = Math.random() * w; }
-                    ctx.strokeStyle = `rgba(255, 255, 255, ${p.alpha})`;
-                    ctx.lineWidth = 1.5;
-                    ctx.beginPath();
-                    ctx.arc(p.x, p.y, p.size * 0.5, 0, Math.PI * 2);
-                    ctx.stroke();
-                } else if (theme.particleType === 'leaf') {
-                    p.y += p.speedY * 0.6;
-                    p.x += Math.cos(p.angle) * 0.5;
-                    if (p.y > h + 20) { p.y = -20; p.x = Math.random() * w; }
-                    ctx.fillStyle = `rgba(74, 222, 128, ${p.alpha * 0.75})`;
-                    ctx.beginPath();
-                    ctx.ellipse(p.x, p.y, p.size * 0.5, p.size * 0.25, p.angle, 0, Math.PI * 2);
-                    ctx.fill();
-                } else if (theme.particleType === 'star') {
-                    const twinkle = 0.4 + Math.abs(Math.sin(p.angle * 1.5)) * 0.6;
-                    ctx.fillStyle = `rgba(255, 255, 255, ${twinkle})`;
-                    ctx.beginPath();
-                    ctx.arc(p.x, p.y, p.size * 0.22, 0, Math.PI * 2);
-                    ctx.fill();
-                } else if (theme.particleType === 'sparkle') {
-                    p.y -= p.speedY * 0.4;
-                    if (p.y < -15) { p.y = h + 15; p.x = Math.random() * w; }
-                    ctx.fillStyle = `rgba(254, 240, 138, ${p.alpha})`;
-                    ctx.beginPath();
-                    ctx.arc(p.x, p.y, p.size * 0.25, 0, Math.PI * 2);
-                    ctx.fill();
-                }
-            });
         }
 
         function getNoteXGeometry(noteName, canvasW) {
@@ -3794,69 +3559,74 @@
             const whiteKeys = visibleKeys.filter(k => !k.isBlack);
             const totalWhite = whiteKeys.length;
             const whiteW = canvasW / totalWhite;
-            const blackW = whiteW * 0.62;
+            const blackW = whiteW * (totalWhite > 26 ? 0.64 : 0.60);
 
             const idx = visibleKeys.findIndex(k => k.note === noteName);
             if (idx === -1) return null;
             const k = visibleKeys[idx];
 
             if (!k.isBlack) {
-                return { x: k._visibleWhiteIndex * whiteW + 3, width: whiteW - 6 };
+                const pad = Math.min(2, whiteW * 0.08);
+                return { x: k._visibleWhiteIndex * whiteW + pad, width: Math.max(4, whiteW - pad * 2) };
             } else {
                 const prev = visibleKeys[idx - 1];
                 const leftX = ((prev._visibleWhiteIndex + 1) * whiteW) - (blackW / 2);
-                return { x: leftX + 2, width: blackW - 4 };
+                const pad = Math.min(1.5, blackW * 0.08);
+                return { x: leftX + pad, width: Math.max(3, blackW - pad * 2) };
             }
         }
 
         function drawSingleNoteTile(n, w, h, pxPerSec, isAccompaniment) {
+            const end = n.start + n.duration;
+            if (end <= state.currentTime) return; // 건반을 지나간 노트는 즉시 제거 (잔영 방지)
+
             const geom = getNoteXGeometry(n.note, w);
             if (!geom) return; // 현재 건반 범위 밖 노트는 화면 생략
 
-            const end = n.start + n.duration;
-            const bottomY = h - (n.start - state.currentTime) * pxPerSec;
-            const topY = h - (end - state.currentTime) * pxPerSec;
-            const barH = Math.max(28, bottomY - topY);
-            const isActive = state.currentTime >= n.start && state.currentTime <= end;
+            const rawBottomY = h - (n.start - state.currentTime) * pxPerSec;
+            const rawTopY = h - (end - state.currentTime) * pxPerSec;
+            const drawBottom = Math.min(h, rawBottomY);
+            const drawTop = Math.max(0, Math.min(rawTopY, drawBottom - 6));
+            const drawH = drawBottom - drawTop;
+            if (drawH <= 1 || drawBottom <= 0) return;
+
+            const isActive = state.currentTime >= n.start && state.currentTime < end;
             const isRH = n.hand === 'RH';
 
-            const grad = ctx.createLinearGradient(geom.x, topY, geom.x, topY + barH);
+            const grad = ctx.createLinearGradient(geom.x, drawTop, geom.x, drawBottom);
             if (isRH) {
-                grad.addColorStop(0, isActive ? '#6EE7B7' : '#34D399');
+                grad.addColorStop(0, isActive ? '#A7F3D0' : '#34D399');
                 grad.addColorStop(1, isActive ? '#10B981' : '#059669');
             } else {
-                grad.addColorStop(0, isActive ? '#7DD3FC' : '#38BDF8');
+                grad.addColorStop(0, isActive ? '#BAE6FD' : '#38BDF8');
                 grad.addColorStop(1, isActive ? '#0284C7' : '#0369A1');
             }
 
             ctx.save();
             if (isAccompaniment) {
-                // 반대쪽 손 자동 반주 노트는 반투명 가이드로 표시
                 ctx.globalAlpha = isActive ? 0.42 : 0.28;
-            } else if (isActive) {
-                ctx.shadowColor = isRH ? '#10B981' : '#0284C7';
-                ctx.shadowBlur = 16;
             }
 
+            const radius = Math.min(6, geom.width * 0.35, drawH * 0.4);
             ctx.fillStyle = grad;
-            roundRect(ctx, geom.x, topY, geom.width, barH, 10);
+            roundRect(ctx, geom.x, drawTop, geom.width, drawH, radius);
             ctx.fill();
 
-            ctx.lineWidth = isAccompaniment ? 1.5 : (isActive ? 2.5 : 1.5);
-            ctx.strokeStyle = '#FFFFFF';
-            if (isAccompaniment) ctx.setLineDash([4, 3]);
+            ctx.lineWidth = isActive ? 2 : 1;
+            ctx.strokeStyle = isActive ? '#FEF08A' : 'rgba(255, 255, 255, 0.85)';
+            if (isAccompaniment) ctx.setLineDash([3, 3]);
             ctx.stroke();
             ctx.setLineDash([]);
 
-            // 노트 안의 선명한 한글 계이름 (좁은 88건반 타일에서는 자동 숨김/축소)
+            // 노트 안의 선명한 한글 계이름 (충분한 폭과 높이가 있을 때만 표시)
             const kInfo = KEY_MAP[n.note];
-            if (kInfo && geom.width >= 13) {
-                const fontPx = Math.max(9, Math.min(15, Math.floor(geom.width * 0.56)));
+            if (kInfo && geom.width >= 15 && drawH >= 16) {
+                const fontPx = Math.max(9, Math.min(14, Math.floor(geom.width * 0.54)));
                 ctx.fillStyle = '#FFFFFF';
                 ctx.font = `900 ${fontPx}px sans-serif`;
                 ctx.textAlign = 'center';
-                const textY = Math.min(bottomY - 6, h - 6);
-                if (textY > topY + fontPx + 2) {
+                const textY = drawBottom - 5;
+                if (textY > drawTop + fontPx) {
                     ctx.fillText(kInfo.ko, geom.x + geom.width / 2, textY);
                 }
             }
@@ -3920,7 +3690,7 @@
 
             song.notes.forEach(n => {
                 const end = n.start + n.duration;
-                if (end < state.currentTime - 0.1 || n.start > state.currentTime + LOOKAHEAD) return;
+                if (end <= state.currentTime || n.start > state.currentTime + LOOKAHEAD) return;
 
                 if (isPracticedHand(n.hand)) {
                     practicedNotes.push(n);

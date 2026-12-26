@@ -632,6 +632,7 @@ def build_tubepiano_song_from_raw_notes(
         "title": title or "AI 채보 피아노 악보",
         "difficulty": difficulty,
         "bpm": bpm_clean,
+        "addedDate": time.strftime("%Y-%m-%d"),
         "color": "rose" if youtube_id else "violet",
         "icon": "🎬" if youtube_id else "🎧",
         "isCustom": True,
