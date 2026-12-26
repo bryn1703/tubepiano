@@ -1096,14 +1096,14 @@
             return {
                 players: [
                     {
-                        id: 'player_1',
-                        name: '민수',
-                        avatar: '🦁',
+                        id: 'player_haeun_shark',
+                        name: '하은상어',
+                        avatar: '🦈',
                         coins: 120,
                         unlockedThemes: ['sky'],
                         activeTheme: 'sky',
                         dailyPractice: {
-                            [today]: { seconds: 320, milestonesClaimed: [5] }
+                            [today]: { seconds: 0, milestonesClaimed: [] }
                         }
                     },
                     {
@@ -1118,7 +1118,8 @@
                         }
                     }
                 ],
-                songs: []
+                songs: [],
+                migratedRemoveMinsu: true
             };
         }
 
@@ -1131,6 +1132,28 @@
                     const parsed = JSON.parse(raw);
                     if (parsed && Array.isArray(parsed.players) && Array.isArray(parsed.songs)) {
                         appData = parsed;
+                        if (!appData.migratedRemoveMinsu) {
+                            const minsu = appData.players.find(p => p.name === '민수');
+                            let haeun = appData.players.find(p => p.name === '하은상어');
+                            if (!haeun) {
+                                haeun = {
+                                    id: 'player_haeun_shark',
+                                    name: '하은상어',
+                                    avatar: '🦈',
+                                    coins: minsu ? Math.max(120, minsu.coins || 0) : 120,
+                                    unlockedThemes: minsu && Array.isArray(minsu.unlockedThemes) ? [...minsu.unlockedThemes] : ['sky'],
+                                    activeTheme: (minsu && minsu.activeTheme) || 'sky',
+                                    dailyPractice: (minsu && minsu.dailyPractice) ? minsu.dailyPractice : {}
+                                };
+                                appData.players.unshift(haeun);
+                            } else if (minsu) {
+                                haeun.coins = Math.max(haeun.coins || 0, minsu.coins || 0);
+                                haeun.unlockedThemes = Array.from(new Set([...(haeun.unlockedThemes || ['sky']), ...(minsu.unlockedThemes || [])]));
+                            }
+                            appData.players = appData.players.filter(p => p.name !== '민수');
+                            appData.migratedRemoveMinsu = true;
+                            saveAppData();
+                        }
                         return;
                     }
                 }
